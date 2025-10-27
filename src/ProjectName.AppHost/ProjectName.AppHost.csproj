@@ -7,13 +7,19 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <UserSecretsId>2cbe0e9c-cdc9-4e0e-b694-bd75732c127f</UserSecretsId>
+    <UserSecretsId>0b09a7c6-3afa-4a5e-a62b-1b9452a2b7fb</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.AppHost" Version="9.5.2" />
-    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="9.5.2" />
-    <PackageReference Include="Aspire.Hosting.Redis" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+    <PackageReference Include="Aspire.Hosting.Redis" />
+    <PackageReference Include="CommunityToolkit.Aspire.Hosting.Ollama" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectName.PromptApi\ProjectName.PromptApi.csproj" />
+    <ProjectReference Include="..\ProjectName.WebApp\ProjectName.WebApp.csproj" />
   </ItemGroup>
 
 </Project>

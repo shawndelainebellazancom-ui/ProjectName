@@ -1,0 +1,49 @@
+<Project>
+  <PropertyGroup>
+    <AspireVersion>9.5.2</AspireVersion>
+    <TelerikVersion>11.3.0</TelerikVersion>
+    <MediatRVersion>12.4.1</MediatRVersion>
+    <FluentValidationVersion>11.10.0</FluentValidationVersion>
+    <EFCoreVersion>9.0.0</EFCoreVersion>
+    <NpgsqlVersion>9.0.2</NpgsqlVersion>
+    <RedisVersion>2.8.16</RedisVersion>
+    <OpenApiVersion>9.0.0</OpenApiVersion>
+    <OpenTelemetryVersion>1.9.0</OpenTelemetryVersion>
+    <HttpResilienceVersion>9.0.0</HttpResilienceVersion>
+    <ServiceDiscoveryVersion>9.0.0</ServiceDiscoveryVersion>
+    <OllamaVersion>1.0.0</OllamaVersion>
+    <WebAssemblyVersion>9.0.10</WebAssemblyVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Aspire -->
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="$(AspireVersion)" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Hosting.Redis" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(AspireVersion)" />
+    <PackageVersion Include="Aspire.StackExchange.Redis" Version="$(AspireVersion)" />
+    <PackageVersion Include="CommunityToolkit.Aspire.Hosting.Ollama" Version="9.8.1-beta.420" />
+    <!-- Telerik -->
+    <PackageVersion Include="Telerik.UI.for.Blazor" Version="11.3.0" />
+    <!-- Application -->
+    <PackageVersion Include="MediatR" Version="$(MediatRVersion)" />
+    <PackageVersion Include="FluentValidation" Version="$(FluentValidationVersion)" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="$(FluentValidationVersion)" />
+    <!-- Infrastructure -->
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(EFCoreVersion)" />
+    <PackageVersion Include="StackExchange.Redis" Version="$(RedisVersion)" />
+    <!-- OpenAPI -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(OpenApiVersion)" />
+    <!-- OpenTelemetry -->
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="$(OpenTelemetryVersion)" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="$(OpenTelemetryVersion)" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="$(OpenTelemetryVersion)" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="$(OpenTelemetryVersion)" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="$(OpenTelemetryVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="$(HttpResilienceVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="$(ServiceDiscoveryVersion)" />
+    <!-- WebAssembly -->
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="$(WebAssemblyVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="$(WebAssemblyVersion)" />
+  </ItemGroup>
+</Project>

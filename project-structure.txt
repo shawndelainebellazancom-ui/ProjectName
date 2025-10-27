@@ -1,4 +1,6 @@
-﻿+-- .template.config
+﻿+-- .github
+|   +-- workflows
++-- .template.config
 |   +-- template.json
 +-- design-assets
 |   +-- telerik-theme
@@ -19,6 +21,10 @@
 +-- docs
 |   +-- API.md
 |   +-- ARCHITECTURE.md
++-- scripts
+|   +-- Bootstrap-FullStructure.ps1
+|   +-- Install-Packages.ps1
+|   +-- Setup-ProjectName.ps1
 +-- src
 |   +-- ProjectName.AppHost
 |   |   +-- Properties
@@ -45,11 +51,15 @@
 |   |   +-- appsettings.json
 |   |   +-- Program.cs
 |   |   +-- ProjectName.PromptApi.csproj
+|   |   +-- ProjectName.PromptApi.csproj.user
 |   |   +-- ProjectName.PromptApi.http
 |   |   +-- WeatherForecast.cs
 |   +-- ProjectName.ServiceDefaults
 |   |   +-- Extensions.cs
 |   |   +-- ProjectName.ServiceDefaults.csproj
+|   +-- ProjectName.Tooling
+|   |   +-- Class1.cs
+|   |   +-- ProjectName.Tooling.csproj
 |   +-- ProjectName.WebApp
 |   |   +-- Components
 |   |   |   +-- Layout
@@ -57,14 +67,10 @@
 |   |   |   |   +-- MainLayout.razor.css
 |   |   |   |   +-- NavMenu.razor
 |   |   |   |   +-- NavMenu.razor.css
-|   |   |   |   +-- ReconnectModal.razor
-|   |   |   |   +-- ReconnectModal.razor.css
-|   |   |   |   +-- ReconnectModal.razor.js
 |   |   |   +-- Pages
 |   |   |   |   +-- Counter.razor
 |   |   |   |   +-- Error.razor
 |   |   |   |   +-- Home.razor
-|   |   |   |   +-- NotFound.razor
 |   |   |   |   +-- Weather.razor
 |   |   |   +-- _Imports.razor
 |   |   |   +-- App.razor
@@ -131,9 +137,15 @@
 +-- .gitattributes
 +-- .gitignore
 +-- Directory.Build.props
++-- Directory.Packages.props
 +-- Get-ProjectPackages.ps1
 +-- Get-ProjectStructure.ps1
++-- global.json
++-- Initialize-ProjectName.ps1
 +-- LICENSE.txt
++-- nuget.config
++-- packages.csv
++-- ProjectName.sln
 +-- ProjectName.slnx
 +-- project-structure.txt
 +-- README.md
