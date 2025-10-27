@@ -1,1 +1,3 @@
-<Solution />
+<Solution>
+  <Project Path="src/ProjectName.Tooling/ProjectName.Tooling.csproj" Id="bb6b9663-191f-477e-b2f3-d21e8872817f" />
+</Solution>
