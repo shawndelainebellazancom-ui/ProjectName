@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "PMCR-O Contributors",
+  "classifications": [
+    "Web",
+    "Aspire",
+    "Blazor",
+    "Clean Architecture",
+    "CQRS"
+  ],
+  "name": "ProjectName",
+  "description": "Self-referential CRUD architecture for managing cognitive prompts with .NET Aspire 9.5.2 + Telerik Blazor 11.3.0",
+  "identity": "ProjectName.Template",
+  "groupIdentity": "ProjectName",
+  "shortName": "projectname",
+  "tags": {
+    "language": "C#",
+    "type": "solution",
+    "editorTreatAs": "solution",
+    "aspire-9.5-tfms": "net8.0;net9.0;net10.0"
+  },
+  "sourceName": "ProjectName",
+  "preferNameDirectory": true,
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "description": "The target framework for the project",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "net8.0",
+          "description": "Target net8.0"
+        },
+        {
+          "choice": "net9.0",
+          "description": "Target net9.0"
+        }
+      ],
+      "defaultValue": "net8.0",
+      "replaces": "net8.0"
+    },
+    "skipRestore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "description": "If specified, skips the automatic restore of the project on create.",
+      "defaultValue": "false"
+    }
+  },
+  "postActions": [
+    {
+      "condition": "(!skipRestore)",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore'"
+        }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
+  ]
+}
