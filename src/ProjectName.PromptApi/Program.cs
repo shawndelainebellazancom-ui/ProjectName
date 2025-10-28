@@ -13,7 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 
 // === Configure PostgreSQL with Aspire ===
-builder.AddNpgsqlDbContext<AppDbContext>("promptdb");
+builder.AddNpgsqlDbContext<AppDbContext>("promptdesigndb");
 
 // === Configure Redis with Aspire ===
 builder.AddRedisClient("redis");

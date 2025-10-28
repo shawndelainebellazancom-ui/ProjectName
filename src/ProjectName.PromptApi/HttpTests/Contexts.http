@@ -1,0 +1,32 @@
+# PMCR-O: Test Contexts CRUD Endpoints
+@host = http://localhost:5080
+@contentType = application/json
+
+### Create Context
+POST {{host}}/api/Contexts
+Content-Type: {{contentType}}
+
+{
+  "background": "AI-driven system",
+  "constraints": "Scalability required"
+}
+
+### Get All Contexts
+GET {{host}}/api/Contexts
+
+### Get Context by ID
+@ContextId = {{Create Context.response.body.id}}
+GET {{host}}/api/Contexts/{{ContextId}}
+
+### Update Context
+PUT {{host}}/api/Contexts/{{ContextId}}
+Content-Type: {{contentType}}
+
+{
+  "id": "{{ContextId}}",
+  "background": "Updated AI system",
+  "constraints": "High availability"
+}
+
+### Delete Context
+DELETE {{host}}/api/Contexts/{{ContextId}}

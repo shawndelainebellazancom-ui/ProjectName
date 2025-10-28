@@ -1,0 +1,32 @@
+# PMCR-O: Test Thoughts CRUD Endpoints
+@host = http://localhost:5080
+@contentType = application/json
+
+### Create Thought
+POST {{host}}/api/Thoughts
+Content-Type: {{contentType}}
+
+{
+  "reasoningProcess": "Chain of Thought",
+  "steps": "Step 1: Analyze, Step 2: Optimize"
+}
+
+### Get All Thoughts
+GET {{host}}/api/Thoughts
+
+### Get Thought by ID
+@ThoughtId = {{Create Thought.response.body.id}}
+GET {{host}}/api/Thoughts/{{ThoughtId}}
+
+### Update Thought
+PUT {{host}}/api/Thoughts/{{ThoughtId}}
+Content-Type: {{contentType}}
+
+{
+  "id": "{{ThoughtId}}",
+  "reasoningProcess": "Tree of Thought",
+  "steps": "Step 1: Branch, Step 2: Evaluate"
+}
+
+### Delete Thought
+DELETE {{host}}/api/Thoughts/{{ThoughtId}}

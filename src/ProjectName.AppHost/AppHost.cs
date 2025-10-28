@@ -8,10 +8,12 @@ var postgres = builder.AddPostgres("postgres")
     .WithDataVolume()
     .WithImage("ankane/pgvector", "latest")
     .WithEnvironment("POSTGRES_PASSWORD", "postgres")
-    .WithPgAdmin()
+    .WithPgAdmin(pgAdmin => pgAdmin
+            .WithEnvironment("PGADMIN_DEFAULT_EMAIL", "admin@admin.com")
+            .WithEnvironment("PGADMIN_DEFAULT_PASSWORD", "admin"))
     .WithLifetime(ContainerLifetime.Persistent);
 
-var promptDb = postgres.AddDatabase("promptdb");
+var promptDb = postgres.AddDatabase("promptdesigndb");
 
 // Redis
 var redis = builder.AddRedis("redis")

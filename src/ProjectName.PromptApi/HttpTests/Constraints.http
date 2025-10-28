@@ -1,0 +1,34 @@
+# PMCR-O: Test Constraints CRUD Endpoints
+@host = http://localhost:5080
+@contentType = application/json
+
+### Create Constraint
+POST {{host}}/api/Constraints
+Content-Type: {{contentType}}
+
+{
+  "boundary": "Max 1000 tokens",
+  "requirements": "Must be concise",
+  "promptId": null
+}
+
+### Get All Constraints
+GET {{host}}/api/Constraints
+
+### Get Constraint by ID
+@ConstraintId = {{Create Constraint.response.body.id}}
+GET {{host}}/api/Constraints/{{ConstraintId}}
+
+### Update Constraint
+PUT {{host}}/api/Constraints/{{ConstraintId}}
+Content-Type: {{contentType}}
+
+{
+  "id": "{{ConstraintId}}",
+  "boundary": "Max 500 tokens",
+  "requirements": "Highly concise",
+  "promptId": null
+}
+
+### Delete Constraint
+DELETE {{host}}/api/Constraints/{{ConstraintId}}

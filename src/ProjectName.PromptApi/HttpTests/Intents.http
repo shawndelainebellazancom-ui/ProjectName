@@ -1,0 +1,32 @@
+# PMCR-O: Test Intents CRUD Endpoints
+@host = http://localhost:5080
+@contentType = application/json
+
+### Create Intent
+POST {{host}}/api/Intents
+Content-Type: {{contentType}}
+
+{
+  "goal": "Optimize System",
+  "description": "Improve performance and scalability"
+}
+
+### Get All Intents
+GET {{host}}/api/Intents
+
+### Get Intent by ID
+@IntentId = {{Create Intent.response.body.id}}
+GET {{host}}/api/Intents/{{IntentId}}
+
+### Update Intent
+PUT {{host}}/api/Intents/{{IntentId}}
+Content-Type: {{contentType}}
+
+{
+  "id": "{{IntentId}}",
+  "goal": "Updated Optimization",
+  "description": "Enhance efficiency"
+}
+
+### Delete Intent
+DELETE {{host}}/api/Intents/{{IntentId}}

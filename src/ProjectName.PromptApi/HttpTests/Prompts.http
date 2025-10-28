@@ -1,0 +1,44 @@
+# PMCR-O: Test Prompts CRUD Endpoints
+@host = http://localhost:5114
+@contentType = application/json
+
+### Create Prompt
+POST {{host}}/api/Prompts
+Content-Type: {{contentType}}
+
+{
+  "name": "Test Prompt",
+  "version": "1.0",
+  "state": "Active",
+  "personaId": null,
+  "intentId": null,
+  "contextId": null,
+  "formatId": null,
+  "thoughtId": null
+}
+
+### Get All Prompts
+GET {{host}}/api/Prompts
+
+### Get Prompt by ID
+@PromptId = {{Create Prompt.response.body.id}}
+GET {{host}}/api/Prompts/{{PromptId}}
+
+### Update Prompt
+PUT {{host}}/api/Prompts/{{PromptId}}
+Content-Type: {{contentType}}
+
+{
+  "id": "{{PromptId}}",
+  "name": "Updated Prompt",
+  "version": "1.1",
+  "state": "Draft",
+  "personaId": null,
+  "intentId": null,
+  "contextId": null,
+  "formatId": null,
+  "thoughtId": null
+}
+
+### Delete Prompt
+DELETE {{host}}/api/Prompts/{{PromptId}}

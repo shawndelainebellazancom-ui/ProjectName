@@ -1,0 +1,32 @@
+# PMCR-O: Test Formats CRUD Endpoints
+@host = http://localhost:5080
+@contentType = application/json
+
+### Create Format
+POST {{host}}/api/Formats
+Content-Type: {{contentType}}
+
+{
+  "outputStructure": "JSON",
+  "rules": "Structured output"
+}
+
+### Get All Formats
+GET {{host}}/api/Formats
+
+### Get Format by ID
+@FormatId = {{Create Format.response.body.id}}
+GET {{host}}/api/Formats/{{FormatId}}
+
+### Update Format
+PUT {{host}}/api/Formats/{{FormatId}}
+Content-Type: {{contentType}}
+
+{
+  "id": "{{FormatId}}",
+  "outputStructure": "XML",
+  "rules": "Structured with schema"
+}
+
+### Delete Format
+DELETE {{host}}/api/Formats/{{FormatId}}
