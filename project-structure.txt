@@ -24,6 +24,7 @@
 +-- scripts
 |   +-- Bootstrap-FullStructure.ps1
 |   +-- Install-Packages.ps1
+|   +-- Setup-Migrations.ps1
 |   +-- Setup-ProjectName.ps1
 +-- src
 |   +-- ProjectName.AppHost
@@ -33,18 +34,57 @@
 |   |   +-- appsettings.Development.json
 |   |   +-- appsettings.json
 |   |   +-- ProjectName.AppHost.csproj
+|   |   +-- ProjectName.AppHost.csproj.user
 |   +-- ProjectName.Application
-|   |   +-- Class1.cs
+|   |   +-- DTOs
+|   |   |   +-- IntentDtos.cs
+|   |   |   +-- PersonaDtos.cs
+|   |   |   +-- PromptDtos.cs
+|   |   +-- Mappings
+|   |   |   +-- IntentMappings.cs
+|   |   |   +-- PersonaMappings.cs
+|   |   |   +-- PromptMappings.cs
 |   |   +-- ProjectName.Application.csproj
 |   +-- ProjectName.Domain
-|   |   +-- Class1.cs
+|   |   +-- Entities
+|   |   |   +-- BaseEntity.cs
+|   |   |   +-- Constraint.cs
+|   |   |   +-- Context.cs
+|   |   |   +-- Format.cs
+|   |   |   +-- Intent.cs
+|   |   |   +-- Persona.cs
+|   |   |   +-- Prompt.cs
+|   |   |   +-- Thought.cs
+|   |   +-- Interfaces
+|   |   |   +-- IRepository.cs
+|   |   |   +-- IUnitOfWork.cs
 |   |   +-- ProjectName.Domain.csproj
 |   +-- ProjectName.Infrastructure
-|   |   +-- Class1.cs
+|   |   +-- Data
+|   |   |   +-- Migrations
+|   |   |   |   +-- 20251028011301_InitialCreate.cs
+|   |   |   |   +-- 20251028011301_InitialCreate.Designer.cs
+|   |   |   |   +-- AppDbContextModelSnapshot.cs
+|   |   |   |   +-- InitialCreate.sql
+|   |   |   +-- AppDbContext.cs
+|   |   +-- Repositories
+|   |   |   +-- Repository.cs
+|   |   |   +-- UnitOfWork.cs
 |   |   +-- ProjectName.Infrastructure.csproj
 |   +-- ProjectName.PromptApi
 |   |   +-- Controllers
+|   |   |   +-- IntentsController.cs
+|   |   |   +-- PersonasController.cs
+|   |   |   +-- PromptsController.cs
 |   |   |   +-- WeatherForecastController.cs
+|   |   +-- HttpTests
+|   |   |   +-- Constraints.http
+|   |   |   +-- Contexts.http
+|   |   |   +-- Formats.http
+|   |   |   +-- Intents.http
+|   |   |   +-- Personas.http
+|   |   |   +-- Prompts.http
+|   |   |   +-- Thoughts.http
 |   |   +-- Properties
 |   |   |   +-- launchSettings.json
 |   |   +-- appsettings.Development.json
@@ -133,6 +173,7 @@
 |   |   +-- appsettings.json
 |   |   +-- Program.cs
 |   |   +-- ProjectName.WebApp.csproj
+|   |   +-- ProjectName.WebApp.csproj.user
 +-- test
 +-- .gitattributes
 +-- .gitignore
