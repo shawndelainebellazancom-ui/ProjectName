@@ -61,7 +61,23 @@ if (app.Environment.IsDevelopment())
 
     });
 
-    
+    using var scope = app.Services.CreateScope();
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    try
+    {
+        logger.LogInformation("Applying migrations to promptdb...");
+        await dbContext.Database.MigrateAsync();
+        logger.LogInformation("Migrations applied successfully.");
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Failed to apply migrations.");
+        throw;
+    }
+
+
 }
 
 app.UseCors("AllowAll");
@@ -69,13 +85,5 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 app.MapDefaultEndpoints();
-
-// === Auto-migrate database on startup (Development only) ===
-if (app.Environment.IsDevelopment())
-{
-    using var scope = app.Services.CreateScope();
-    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await dbContext.Database.MigrateAsync();
-}
 
 app.Run();

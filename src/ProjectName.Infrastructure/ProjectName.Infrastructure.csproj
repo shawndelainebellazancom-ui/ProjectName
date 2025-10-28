@@ -2,6 +2,7 @@
 
 
 	<ItemGroup>
+		<PackageReference Include="DotnetPrompt.Npgsql.PgVector" />
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design">
 			<PrivateAssets>all</PrivateAssets>

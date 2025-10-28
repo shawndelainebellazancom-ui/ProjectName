@@ -1,5 +1,4 @@
-﻿// src/ProjectName.Infrastructure/Data/AppDbContext.cs
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using ProjectName.Domain.Entities;
 
 namespace ProjectName.Infrastructure.Data;
@@ -20,6 +19,9 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
+        // Enable pgvector extension
+        modelBuilder.HasPostgresExtension("vector");
+
         // Prompt
         modelBuilder.Entity<Prompt>(entity =>
         {
@@ -27,7 +29,7 @@ public class AppDbContext : DbContext
             entity.Property(e => e.Name).IsRequired().HasMaxLength(200);
             entity.Property(e => e.Version).HasMaxLength(50);
             entity.Property(e => e.State).HasMaxLength(50);
-            entity.HasQueryFilter(e => !e.IsDeleted); // Soft delete
+            entity.HasQueryFilter(e => !e.IsDeleted);
 
             entity.HasOne(e => e.Persona)
                 .WithMany(p => p.Prompts)
@@ -116,7 +118,7 @@ public class AppDbContext : DbContext
         });
     }
 
-    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         foreach (var entry in ChangeTracker.Entries<BaseEntity>())
         {
@@ -125,6 +127,6 @@ public class AppDbContext : DbContext
                 entry.Entity.UpdatedAt = DateTime.UtcNow;
             }
         }
-        return base.SaveChangesAsync(cancellationToken);
+        return await base.SaveChangesAsync(cancellationToken);
     }
 }
