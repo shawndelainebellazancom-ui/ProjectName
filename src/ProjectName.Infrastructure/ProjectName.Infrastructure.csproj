@@ -9,4 +9,9 @@
 		</PackageReference>
 		<PackageReference Include="StackExchange.Redis" />
 	</ItemGroup>
+
+
+	<ItemGroup>
+	  <ProjectReference Include="..\ProjectName.Domain\ProjectName.Domain.csproj" />
+	</ItemGroup>
 </Project>

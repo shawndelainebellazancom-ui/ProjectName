@@ -1,41 +1,81 @@
+// src/ProjectName.PromptApi/Program.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.OpenApi;
+using Microsoft.OpenApi.Models;
+using ProjectName.Domain.Interfaces;
+using ProjectName.Infrastructure.Data;
+using ProjectName.Infrastructure.Repositories;
+using ProjectName.ServiceDefaults;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+// === Add Aspire Service Defaults ===
+builder.AddServiceDefaults();
+
+// === Configure PostgreSQL with Aspire ===
+builder.AddNpgsqlDbContext<AppDbContext>("promptdb");
+
+// === Configure Redis with Aspire ===
+builder.AddRedisClient("redis");
+
+// === Register Repositories & Unit of Work ===
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
+// === Add Controllers ===
+builder.Services.AddControllers();
+
+// === Add OpenAPI/Swagger ===
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "ProjectName Prompt Design API",
+        Version = "v1",
+        Description = "PMCR-O Self-Referential CRUD API for Cognitive Prompts"
+    });
+});
+
+// === Add CORS ===
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// === Configure Middleware ===
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "ProjectName API v1");
+        c.RoutePrefix = string.Empty; // Set Swagger UI at app's root   
+
+    });
+
+    
 }
 
+app.UseCors("AllowAll");
 app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+app.MapDefaultEndpoints();
 
-var summaries = new[]
+// === Auto-migrate database on startup (Development only) ===
+if (app.Environment.IsDevelopment())
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    using var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
+}
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
