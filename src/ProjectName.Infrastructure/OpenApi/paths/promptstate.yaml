@@ -1,0 +1,78 @@
+/promptstate:
+  get:
+    tags: [PromptState]
+    operationId: getPromptStates
+    responses:
+      '200':
+        description: Array of prompt states
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/PromptState'
+            examples:
+              samplePromptStates:
+                value:
+                  - id: "77777777-7777-7777-7777-777777777777"
+                    persona:
+                      id: "11111111-1111-1111-1111-111111111111"
+                      role: "Planner"
+                      name: "Planner-Alpha"
+                    intent:
+                      id: "22222222-2222-2222-2222-222222222222"
+                      goal: "Summarize document"
+                      scope: "Knowledge Management"
+                    context:
+                      id: "33333333-3333-3333-3333-333333333333"
+                      background: ["Design spec"]
+                      environment: [".NET 8 runtime"]
+                    format:
+                      id: "44444444-4444-4444-4444-444444444444"
+                      schema: "OpenAPI"
+                      rules: ["Production-grade"]
+                    constraints:
+                      id: "55555555-5555-5555-5555-555555555555"
+                      name: "Runtime Rules"
+                      boundaries: ["No secrets in code"]
+                    thought:
+                      id: "66666666-6666-6666-6666-666666666666"
+                      model: "ChainOfThought"
+                      steps: ["Parse input", "Generate summary"]
+  post:
+    tags: [PromptState]
+    operationId: createPromptState
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/PromptState'
+          examples:
+            newPromptState:
+              value:
+                persona: { role: "Planner", name: "Planner-Alpha" }
+                intent: { goal: "Summarize document", scope: "Knowledge Management" }
+                context: { background: ["Design spec"], environment: [".NET 8 runtime"] }
+                format: { schema: "OpenAPI", rules: ["Production-grade"] }
+                constraints: { name: "Runtime Rules", boundaries: ["No secrets in code"] }
+                thought: { model: "ChainOfThought", steps: ["Parse input", "Generate summary"] }
+    responses:
+      '201': { description: PromptState created }
+
+/promptstate/{id}:
+  get:
+    tags: [PromptState]
+    operationId: getPromptStateById
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    responses:
+      '200':
+        description: PromptState found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/entities.yaml#/components/schemas/PromptState'
+      '404': { description: PromptState not found }

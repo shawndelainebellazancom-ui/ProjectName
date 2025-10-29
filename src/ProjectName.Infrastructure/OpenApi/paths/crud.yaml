@@ -1,0 +1,127 @@
+components:
+  pathItems:
+    CrudCollection:
+      get:
+        summary: List all items
+        operationId: listItems
+        tags: []   # override in entity path
+        responses:
+          '200':
+            description: Array of items
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '../components/entities.yaml#/components/schemas/EntityBase'
+                examples:
+                  sampleEntities:
+                    value:
+                      - id: "00000000-0000-0000-0000-000000000001"
+                        createdAt: "2025-10-28T10:00:00Z"
+                        updatedAt: "2025-10-28T10:00:00Z"
+                        isActive: true
+                        displayName: "Sample Entity"
+      post:
+        summary: Create a new item
+        operationId: createItem
+        tags: []
+        requestBody:
+          content:
+            application/json:
+              schema:
+                $ref: '../components/entities.yaml#/components/schemas/EntityBase'
+              examples:
+                newEntity:
+                  value:
+                    displayName: "New Entity"
+                    isActive: true
+        responses:
+          '201':
+            description: Item created
+            content:
+              application/json:
+                schema:
+                  $ref: '../components/entities.yaml#/components/schemas/EntityBase'
+                examples:
+                  createdEntity:
+                    value:
+                      id: "00000000-0000-0000-0000-000000000002"
+                      createdAt: "2025-10-28T10:05:00Z"
+                      updatedAt: "2025-10-28T10:05:00Z"
+                      isActive: true
+                      displayName: "New Entity"
+
+    CrudItem:
+      get:
+        summary: Retrieve an item by ID
+        operationId: getItemById
+        tags: []
+        parameters:
+          - name: id
+            in: path
+            required: true
+            schema: { type: string, format: uuid }
+        responses:
+          '200':
+            description: Item found
+            content:
+              application/json:
+                schema:
+                  $ref: '../components/entities.yaml#/components/schemas/EntityBase'
+                examples:
+                  singleEntity:
+                    value:
+                      id: "00000000-0000-0000-0000-000000000001"
+                      createdAt: "2025-10-28T10:00:00Z"
+                      updatedAt: "2025-10-28T10:00:00Z"
+                      isActive: true
+                      displayName: "Sample Entity"
+          '404': { description: Item not found }
+      put:
+        summary: Update an item
+        operationId: updateItem
+        tags: []
+        parameters:
+          - name: id
+            in: path
+            required: true
+            schema: { type: string, format: uuid }
+        requestBody:
+          content:
+            application/json:
+              schema:
+                $ref: '../components/entities.yaml#/components/schemas/EntityBase'
+              examples:
+                updateEntity:
+                  value:
+                    displayName: "Updated Entity"
+                    isActive: false
+        responses:
+          '200':
+            description: Item updated
+            content:
+              application/json:
+                schema:
+                  $ref: '../components/entities.yaml#/components/schemas/EntityBase'
+                examples:
+                  updatedEntity:
+                    value:
+                      id: "00000000-0000-0000-0000-000000000001"
+                      createdAt: "2025-10-28T10:00:00Z"
+                      updatedAt: "2025-10-28T10:10:00Z"
+                      isActive: false
+                      displayName: "Updated Entity"
+          '404': { description: Item not found }
+      delete:
+        summary: Delete an item
+        operationId: deleteItem
+        tags: []
+        parameters:
+          - name: id
+            in: path
+            required: true
+            schema: { type: string, format: uuid }
+        responses:
+          '204': { description: Item deleted }
+          '404': { description: Item not found }

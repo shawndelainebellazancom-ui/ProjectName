@@ -6,19 +6,13 @@ using System.Threading.Tasks;
 
 namespace ProjectName.Domain.Entities
 {
-
-    public class Prompt : BaseEntity
+    public class Prompt : EntityBase
     {
-        public string Name { get; set; } = string.Empty;
-        public string Version { get; set; } = "1.0.0";
-        public string State { get; set; } = "draft"; // draft, active, archived
+        public Guid PersonaId { get; set; }
+        public required Persona Persona { get; set; }
 
-        // PMCR-O Cognitive Directives
-        public Guid? PersonaId { get; set; }
-        public Persona? Persona { get; set; }
-
-        public Guid? IntentId { get; set; }
-        public Intent? Intent { get; set; }
+        public Guid IntentId { get; set; }
+        public required Intent Intent { get; set; }
 
         public Guid? ContextId { get; set; }
         public Context? Context { get; set; }
@@ -26,10 +20,10 @@ namespace ProjectName.Domain.Entities
         public Guid? FormatId { get; set; }
         public Format? Format { get; set; }
 
+        public Guid? ConstraintId { get; set; }
+        public Constraint? Constraints { get; set; }
+
         public Guid? ThoughtId { get; set; }
         public Thought? Thought { get; set; }
-
-        public ICollection<Constraint> Constraints { get; set; } = new List<Constraint>();
-        public List<string> Tags { get; set; } = new();
     }
 }

@@ -1,21 +1,32 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Telerik Blazor App | Home</PageTitle>
 
+<div id="home-page">
+    <HomeSvg />
 
-<TelerikButton ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
-               OnClick="@SayHelloHandler">Say Hello</TelerikButton>
+    <h1>Hello, Telerik UI for Blazor!</h1>
 
-<p>@HelloString</p>
+    <p>Welcome to your new Telerik Blazor app.</p>
+</div>
+
+<style>
+    #home-page {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: max-content;
+        text-align: center;
+        font-size: var(--kendo-font-size-xl);
+    }
+
+    @@media (min-height: calc(56px + 50px + 400px)) {
+        /* header + footer + home page container*/
+        #home-page {
+            margin-top: calc(50vh - 28px - 25px - 200px);
+        }
+    }
+</style>
 
 @code {
-    private MarkupString HelloString { get; set; }
 
-    private void SayHelloHandler()
-    {
-        string msg = $"Hello from <strong>Telerik UI for Blazor</strong> at {DateTime.Now.ToString("HH:mm:ss")}!" +
-            "<br /> Now you can use C# to write front-end!";
-
-        HelloString = new MarkupString(msg);
-    }
 }

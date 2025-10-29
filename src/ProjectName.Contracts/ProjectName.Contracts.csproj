@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.AspNetCore" />
+    <PackageReference Include="Grpc.Net.Client" />
+    <PackageReference Include="Grpc.Tools">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+	<ItemGroup>
+		<Protobuf Include="common.proto" GrpcServices="None" />
+		<Protobuf Include="planner.proto" GrpcServices="Both" AdditionalImportDirs="." />
+		<Protobuf Include="maker.proto" GrpcServices="Both" AdditionalImportDirs="." />
+		<Protobuf Include="checker.proto" GrpcServices="Both" AdditionalImportDirs="." />
+		<Protobuf Include="reflector.proto" GrpcServices="Both" AdditionalImportDirs="." />
+		<Protobuf Include="orchestrator.proto" GrpcServices="Both" AdditionalImportDirs="." />
+	</ItemGroup>
+
+</Project>

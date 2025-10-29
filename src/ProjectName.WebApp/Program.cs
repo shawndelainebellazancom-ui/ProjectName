@@ -1,18 +1,22 @@
-using ProjectName.ServiceDefaults;
 using ProjectName.WebApp.Components;
+using ProjectName.WebApp.Services;
+using Telerik.Blazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddServiceDefaults();
+builder.Services.AddTelerikBlazor();
+
+#region Localization
+builder.Services.AddControllers();
+builder.Services.AddSingleton(typeof(ITelerikStringLocalizer), typeof(ResxLocalizer));
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+#endregion Localization
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-builder.Services.AddTelerikBlazor();
 
 var app = builder.Build();
-
-app.MapDefaultEndpoints();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -24,10 +28,19 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-
+app.MapStaticAssets();
 app.UseAntiforgery();
 
-app.MapStaticAssets();
+var supportedCultures = new[] { "en-US", "de-DE", "es-ES", "bg-BG" };
+var localizationOptions = new RequestLocalizationOptions()
+    .SetDefaultCulture(supportedCultures[0])
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures);
+
+app.UseRequestLocalization(localizationOptions);
+
+app.MapControllers();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

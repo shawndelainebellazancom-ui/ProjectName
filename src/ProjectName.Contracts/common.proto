@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Common";
+
+package projectname.v1.common;
+
+import "google/protobuf/timestamp.proto";
+
+// Generic identifiers and metadata
+message CycleMeta {
+  string cycle_id = 1;
+  int32 iteration = 2;
+  string orchestrator_id = 3;
+  string current_stage = 4; // planner|maker|checker|reflector|optimizer|orchestrator
+  string timestamp = 5;     // ISO-8601
+}
+
+message EntityRef {
+  string identifier = 1; // e.g., ProjectName or task id
+}
+
+message Resource {
+  string label = 1;      // file or artifact name
+  string kind = 2;       // script|document|prompt|config|spec
+  string status = 3;     // pending|in-progress|complete|failed
+  string content = 4;    // optional inline content
+}
+
+message ConstraintTier {
+  repeated string hard = 1;
+  repeated string soft = 2;
+  repeated string safety = 3;
+}
+
+message Context {
+  repeated string background = 1;
+  ConstraintTier constraints = 2;
+  repeated string environment = 3; // e.g., dotnet, azure, grpc
+}
+
+message StrategySet {
+  repeated string reasoning = 1;   // ReAct, ToT, GoT
+  repeated string meta = 2;        // meta-prompting, etc.
+  repeated string validation = 3;  // package checks, patterns
+}
+
+message CapabilitySet {
+  repeated string confirmed = 1;   // ".NET 9", "gRPC", etc.
+  repeated string pending = 2;
+}
+
+message PromptDefinition {
+  string status = 1;   // draft|finalized
+  string content = 2;  // .mdc prompt body
+}
+
+message StructuredOutput {
+  string format = 1;             // json|markdown|code|openapi
+  repeated string includes = 2;  // reasoning traces, capabilities, architecture
+  string ready_for = 3;          // next-stage
+}
+
+message Trace {
+  string step = 1;
+  string detail = 2;
+  google.protobuf.Timestamp timestamp = 3;
+}
+
+message Outcome {
+  enum Status {
+    UNKNOWN = 0;
+    SUCCESS = 1;
+    FAIL = 2;
+    PARTIAL = 3;
+  }
+  Status status = 1;
+  string reason = 2;
+  repeated string next_actions = 3;
+}
+
+message Error {
+  string code = 1;     // e.g., VALIDATION_ERROR
+  string message = 2;
+  repeated string details = 3;
+}

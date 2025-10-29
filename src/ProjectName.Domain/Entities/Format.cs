@@ -1,17 +1,11 @@
-﻿using System;
+﻿// src/ProjectName.Prompting/Entities/Format.cs
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ProjectName.Domain.Entities
+namespace ProjectName.Domain.Entities;
+public class Format : EntityBase
 {
-
-    public class Format : BaseEntity
-    {
-        public string OutputStructure { get; set; } = string.Empty;
-        public string Rules { get; set; } = string.Empty;
-        public ICollection<Prompt> Prompts { get; set; } = new List<Prompt>();
-    }
-
+    public required string Schema { get; set; }
+    public List<string> Rules { get; set; } = new();
+    public List<string> Observability { get; set; } = new();
+    public Guid? IntentId { get; set; }
 }

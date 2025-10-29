@@ -1,0 +1,265 @@
+components:
+  schemas:
+
+    EntityBase:
+      type: object
+      description: Abstract base for all PMCR-O entities.
+      properties:
+        id: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        displayName: { type: string, nullable: true }
+        isActive: { type: boolean }
+      required: [id, createdAt, updatedAt, isActive]
+      example:
+        id: "00000000-0000-0000-0000-000000000001"
+        createdAt: "2025-10-28T10:00:00Z"
+        updatedAt: "2025-10-28T10:00:00Z"
+        isActive: true
+        displayName: "Sample Entity"
+
+    Persona:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          properties:
+            role: { type: string }
+            name: { type: string }
+            expertise: { type: array, items: { type: string } }
+            voice: { type: string }
+            stageAffinity:
+              type: array
+              items: { type: string, enum: [Plan, Make, Check, Reflect, Optimize, Orchestrate] }
+            metaLevel: { type: string, enum: [Base, Meta, MetaMeta, MetaMetaMeta] }
+            constraints: { type: array, items: { type: string } }
+          required: [role, name, voice]
+      example:
+        id: "11111111-1111-1111-1111-111111111111"
+        createdAt: "2025-10-28T14:55:00Z"
+        updatedAt: "2025-10-28T14:55:00Z"
+        isActive: true
+        role: "Planner"
+        name: "Planner-Alpha"
+        expertise: ["System Design", "Roadmapping"]
+        voice: "Strategic and forward-looking"
+        stageAffinity: ["Plan"]
+        metaLevel: "Base"
+        constraints: ["Stay within scope"]
+
+    Intent:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          properties:
+            goal: { type: string }
+            description: { type: string, nullable: true }
+            scope: { type: string }
+            level: { type: string, enum: [Base, Meta, MetaMeta, MetaMetaMeta] }
+            parentIntentId: { type: string, format: uuid, nullable: true }
+            tags: { type: array, items: { type: string } }
+            metadata: { type: object, additionalProperties: true, nullable: true }
+          required: [goal, scope, level]
+      example:
+        id: "22222222-2222-2222-2222-222222222222"
+        createdAt: "2025-10-28T14:56:00Z"
+        updatedAt: "2025-10-28T14:56:00Z"
+        isActive: true
+        goal: "Summarize document"
+        scope: "Knowledge Management"
+        level: "Base"
+        tags: ["summarization"]
+
+    Context:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          properties:
+            personaId: { type: string, format: uuid, nullable: true }
+            intentId: { type: string, format: uuid, nullable: true }
+            background: { type: array, items: { type: string } }
+            environment: { type: array, items: { type: string } }
+            constraints: { type: array, items: { type: string } }
+            metadata: { type: object, additionalProperties: true, nullable: true }
+      example:
+        id: "33333333-3333-3333-3333-333333333333"
+        createdAt: "2025-10-28T14:57:00Z"
+        updatedAt: "2025-10-28T14:57:00Z"
+        isActive: true
+        background: ["Design spec"]
+        environment: [".NET 8 runtime"]
+        constraints: ["No secrets in code"]
+
+    Format:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          properties:
+            schema: { type: string }
+            rules: { type: array, items: { type: string } }
+            observability: { type: array, items: { type: string } }
+            intentId: { type: string, format: uuid, nullable: true }
+            metadata: { type: object, additionalProperties: true, nullable: true }
+          required: [schema]
+      example:
+        id: "44444444-4444-4444-4444-444444444444"
+        createdAt: "2025-10-28T14:58:00Z"
+        updatedAt: "2025-10-28T14:58:00Z"
+        isActive: true
+        schema: "OpenAPI"
+        rules: ["Production-grade"]
+        observability: ["Emit OpenTelemetry spans"]
+
+    Constraints:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          properties:
+            name: { type: string }
+            boundaries: { type: array, items: { type: string } }
+            requirements: { type: array, items: { type: string } }
+            personaId: { type: string, format: uuid, nullable: true }
+            intentId: { type: string, format: uuid, nullable: true }
+            metadata: { type: object, additionalProperties: true, nullable: true }
+          required: [name]
+      example:
+        id: "55555555-5555-5555-5555-555555555555"
+        createdAt: "2025-10-28T14:59:00Z"
+        updatedAt: "2025-10-28T14:59:00Z"
+        isActive: true
+        name: "Runtime Rules"
+        boundaries: ["No secrets in code"]
+        requirements: ["Expose /health endpoint"]
+
+    Thought:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          properties:
+            model: { type: string, enum: [ChainOfThought, TreeOfThought, GraphOfThought] }
+            steps: { type: array, items: { type: string } }
+            personaId: { type: string, format: uuid, nullable: true }
+            intentId: { type: string, format: uuid, nullable: true }
+            outcome: { type: string, nullable: true }
+            metadata: { type: object, additionalProperties: true, nullable: true }
+          required: [model, steps]
+      example:
+        id: "66666666-6666-6666-6666-666666666666"
+        createdAt: "2025-10-28T15:00:00Z"
+        updatedAt: "2025-10-28T15:00:00Z"
+        isActive: true
+        model: "ChainOfThought"
+        steps: ["Parse input", "Generate summary"]
+        outcome: "Summary draft generated"
+
+    Plugin:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          properties:
+            name: { type: string }
+            description: { type: string }
+            openApiUrl: { type: string, format: uri }
+            version: { type: string }
+            tags: { type: array, items: { type: string } }
+            isActive: { type: boolean }
+            isManifestation: { type: boolean }
+            manifestationSourceId: { type: string, format: uuid, nullable: true }
+            registeredAt: { type: string, format: date-time }
+            metadata: { type: object, additionalProperties: true, nullable: true }
+          required: [name, openApiUrl, version, isActive]
+      example:
+        id: "88888888-8888-8888-8888-888888888888"
+        createdAt: "2025-10-28T15:01:00Z"
+        updatedAt: "2025-10-28T15:01:00Z"
+        isActive: true
+        name: "weather-api"
+        description: "Provides weather data"
+        openApiUrl: "https://example.com/weather/openapi.yaml"
+        version: "1.0.0"
+        tags: ["weather"]
+
+    CycleEvent:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          description: >
+            Represents a single stage transition or event in the PMCR-O cycle.
+          properties:
+            stage:
+              type: string
+              enum: [Plan, Make, Check, Reflect, Optimize, Orchestrate]
+            intentId:
+              type: string
+              format: uuid
+            status:
+              type: string
+              enum: [Started, Completed, Failed, Locked]
+            timestamp:
+              type: string
+              format: date-time
+            details:
+              type: object
+              additionalProperties: true
+              nullable: true
+          required: [stage, intentId, status, timestamp]
+      example:
+        id: "99999999-9999-9999-9999-999999999999"
+        createdAt: "2025-10-28T15:00:00Z"
+        updatedAt: "2025-10-28T15:00:00Z"
+        isActive: true
+        stage: "Plan"
+        intentId: "22222222-2222-2222-2222-222222222222"
+        status: "Started"
+        timestamp: "2025-10-28T15:00:00Z"
+        details: { note: "Initial planning cycle started" }
+
+    PromptState:
+      allOf:
+        - $ref: '#/components/schemas/EntityBase'
+        - type: object
+          description: >
+            Aggregate container for a full .mdc prompt. Bundles Persona, Intent, Context,
+            Format, Constraints, and Thought into a single state object for orchestration.
+          properties:
+            persona: { $ref: '#/components/schemas/Persona' }
+            intent: { $ref: '#/components/schemas/Intent' }
+            context: { $ref: '#/components/schemas/Context' }
+            format: { $ref: '#/components/schemas/Format' }
+            constraints: { $ref: '#/components/schemas/Constraints' }
+            thought: { $ref: '#/components/schemas/Thought' }
+          required: [persona, intent]
+      example:
+        id: "77777777-7777-7777-7777-777777777777"
+        createdAt: "2025-10-28T15:10:00Z"
+        updatedAt: "2025-10-28T15:10:00Z"
+        isActive: true
+        persona:
+          id: "11111111-1111-1111-1111-111111111111"
+          role: "Planner"
+          name: "Planner-Alpha"
+          expertise: ["System Design"]
+          voice: "Strategic"
+          stageAffinity: ["Plan"]
+          metaLevel: "Base"
+        intent:
+          id: "22222222-2222-2222-2222-222222222222"
+          goal: "Summarize document"
+          scope: "Knowledge Management"
+          level: "Base"
+        context:
+          id: "33333333-3333-3333-3333-333333333333"
+          background: ["Design spec"]
+          environment: [".NET 8 runtime"]
+        format:
+          id: "44444444-4444-4444-4444-444444444444"
+          schema: "OpenAPI"
+          rules: ["Production-grade"]
+        constraints:
+          id: "55555555-5555-5555-5555-555555555555"
+          name: "Runtime Rules"
+          boundaries: ["No secrets in code"]
+        thought:
+          id: "66666666-6666-6666-6666-666666666666"
+          model: "ChainOfThought"
+          steps: ["Parse input", "Generate summary"]
+          outcome: "Summary draft generated"

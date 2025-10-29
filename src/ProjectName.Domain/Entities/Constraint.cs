@@ -1,17 +1,12 @@
-﻿using System;
+﻿// src/ProjectName.Prompting/Entities/Constraints.cs
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ProjectName.Domain.Entities
+namespace ProjectName.Domain.Entities;
+public class Constraint : EntityBase
 {
-
-    public class Constraint : BaseEntity
-    {
-        public string Boundary { get; set; } = string.Empty;
-        public string Requirements { get; set; } = string.Empty;
-        public Guid PromptId { get; set; }
-        public Prompt? Prompt { get; set; }
-    }
+    public required string Name { get; set; }
+    public List<string> Boundaries { get; set; } = new();
+    public List<string> Requirements { get; set; } = new();
+    public Guid? PersonaId { get; set; }
+    public Guid? IntentId { get; set; }
 }

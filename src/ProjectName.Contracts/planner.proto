@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.PlannerService";
+
+
+package projectname.v1.planner;
+
+import "common.proto";
+
+service Planner {
+  rpc Plan(PlanRequest) returns (PlanResponse);
+}
+
+message PlanRequest {
+  projectname.v1.common.EntityRef entity = 1;
+  projectname.v1.common.CycleMeta meta = 2;
+  projectname.v1.common.Context context = 3;
+  projectname.v1.common.StrategySet strategies = 4; // ReAct, ToT, etc.
+  projectname.v1.common.CapabilitySet capabilities = 5;
+  string goal = 6; // minimal-first-pass intent
+}
+
+message PlanResponse {
+  projectname.v1.common.PromptDefinition prompt = 1;     // finalized .mdc prompt for Maker
+  projectname.v1.common.StructuredOutput plan = 2;       // structured JSON plan
+  repeated projectname.v1.common.Trace traces = 3;       // reasoning trail
+  projectname.v1.common.Outcome outcome = 4;             // SUCCESS|FAIL|PARTIAL
+  projectname.v1.common.Error error = 5;                 // optional
+}
+

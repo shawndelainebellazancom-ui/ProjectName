@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.MakerService";
+
+package projectname.v1.maker;
+
+import "common.proto";
+
+service Maker {
+  rpc Make(MakeRequest) returns (MakeResponse);
+}
+
+message MakeRequest {
+  projectname.v1.common.EntityRef entity = 1;
+  projectname.v1.common.CycleMeta meta = 2;
+  projectname.v1.common.StructuredOutput plan = 3; // from planner
+  projectname.v1.common.Context context = 4;
+}
+
+message Artifact {
+  projectname.v1.common.Resource resource = 1; // produced artifact
+}
+
+message MakeResponse {
+  repeated Artifact artifacts = 1;
+  repeated projectname.v1.common.Trace traces = 2;
+  projectname.v1.common.Outcome outcome = 3;
+  projectname.v1.common.Error error = 4;
+}

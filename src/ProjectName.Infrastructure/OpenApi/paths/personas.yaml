@@ -1,0 +1,75 @@
+/personas:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Personas]
+    operationId: getPersonas
+    responses:
+      '200':
+        description: Array of personas
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/Persona'
+            examples:
+              samplePersonas:
+                value:
+                  - id: "11111111-1111-1111-1111-111111111111"
+                    role: "Planner"
+                    name: "Planner-Alpha"
+                    expertise: ["System Design"]
+                    voice: "Strategic"
+                    stageAffinity: ["Plan"]
+                    metaLevel: "Base"
+                    constraints: ["Stay within scope"]
+  post:
+    tags: [Personas]
+    operationId: createPersona
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/Persona'
+          examples:
+            newPersona:
+              value:
+                role: "Reflector"
+                name: "Reflector-Beta"
+                expertise: ["Error analysis"]
+                voice: "Analytical"
+                stageAffinity: ["Reflect"]
+                metaLevel: "Meta"
+                constraints: ["Never discard failure"]
+    responses:
+      '201':
+        description: Persona created
+        content:
+          application/json:
+            schema:
+              $ref: '../components/entities.yaml#/components/schemas/Persona'
+
+/personas/{id}:
+  $ref: './crud.yaml#/components/pathItems/CrudItem'
+  get:
+    tags: [Personas]
+    operationId: getPersonaById
+    responses:
+      '200':
+        description: Persona found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/entities.yaml#/components/schemas/Persona'
+            examples:
+              singlePersona:
+                value:
+                  id: "11111111-1111-1111-1111-111111111111"
+                  role: "Planner"
+                  name: "Planner-Alpha"
+                  expertise: ["System Design"]
+                  voice: "Strategic"
+                  stageAffinity: ["Plan"]
+                  metaLevel: "Base"
+                  constraints: ["Stay within scope"]
+      '404': { description: Persona not found }

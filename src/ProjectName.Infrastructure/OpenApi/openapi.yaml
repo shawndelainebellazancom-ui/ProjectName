@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: ProjectName API
+  version: 1.0.0
+  description: |
+    External REST/gRPC contracts for ProjectName.
+    Internal abstractions are documented under `x-interfaces`.
+
+tags:
+  - name: Personas
+    description: CRUD endpoints for Persona entities
+  - name: Intents
+    description: CRUD endpoints for Intent entities
+  - name: Contexts
+    description: CRUD endpoints for Context entities
+  - name: Formats
+    description: CRUD endpoints for Format entities
+  - name: Constraints
+    description: CRUD endpoints for Constraints entities
+  - name: Thoughts
+    description: CRUD endpoints for Thought entities
+  - name: PromptState
+    description: Aggregate endpoints for full .mdc prompt state
+  - name: Plugins
+    description: CRUD endpoints for Plugin entities
+  - name: Cycles
+    description: CRUD endpoints for Cycle events
+
+paths:
+  /personas:
+    $ref: './paths/personas.yaml#/personas'
+  /intents:
+    $ref: './paths/intents.yaml#/intents'
+  # ... etc
+
+components:
+  schemas:
+    $ref: './components/entities.yaml'
+
+x-interfaces:
+  IGenericRepository<TEntity>:
+    description: >
+      Provides low-level CRUD operations for any entity inheriting from EntityBase.
+    methods:
+      - name: GetAllAsync
+        returns: IEnumerable<TEntity>
+      - name: GetByIdAsync
+        params: [Guid id]
+        returns: TEntity
+      - name: AddAsync
+        params: [TEntity entity]
+        returns: TEntity
+      - name: UpdateAsync
+        params: [TEntity entity]
+        returns: TEntity
+      - name: DeleteAsync
+        params: [Guid id]
+        returns: void
+
+  IGenericService<TEntity>:
+    description: >
+      Wraps repository operations with business logic, validation, and orchestration hooks.
+    methods:
+      - name: ListAsync
+        returns: IEnumerable<TEntity>
+      - name: GetAsync
+        params: [Guid id]
+        returns: TEntity
+      - name: CreateAsync
+        params: [TEntity entity]
+        returns: TEntity
+      - name: UpdateAsync
+        params: [TEntity entity]
+        returns: TEntity
+      - name: DeleteAsync
+        params: [Guid id]
+        returns: void
+
+  IUnitOfWork:
+    description: >
+      Coordinates multiple repositories to ensure transactional consistency.
+    methods:
+      - name: CommitAsync
+        returns: Task
+      - name: RollbackAsync
+        returns: Task
+
+  IAgent:
+    description: >
+      Represents a dialogical agent in the PMCR-O cycle. Each agent (Planner, Maker, Checker, Reflector, Optimizer, Orchestrator)
+      implements this interface.
+    methods:
+      - name: ExecuteAsync
+        params: [PromptState state]
+        returns: AgentResult
+      - name: GetCapabilities
+        returns: IEnumerable<string>
+
+  IProcessPipeline:
+    description: >
+      Orchestrates the PMCR-O cycle (Plan → Make → Check → Reflect → Optimize → Orchestrate).
+    methods:
+      - name: RunCycleAsync
+        params: [PromptState state]
+        returns: CycleResult
+      - name: AdvanceStageAsync
+        params: [CycleEvent evt]
+        returns: PromptState

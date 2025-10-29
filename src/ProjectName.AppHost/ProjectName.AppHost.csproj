@@ -18,8 +18,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ProjectName.PromptApi\ProjectName.PromptApi.csproj" />
-    <ProjectReference Include="..\ProjectName.WebApp\ProjectName.WebApp.csproj" />
+    <ProjectReference Include="..\ProjectName.CheckerService\ProjectName.CheckerService.csproj" />
+    <ProjectReference Include="..\ProjectName.MakerService\ProjectName.MakerService.csproj" />
+    <ProjectReference Include="..\ProjectName.OrchestrationApi\ProjectName.OrchestrationApi.csproj" />
+    <ProjectReference Include="..\ProjectName.OrchestratorService\ProjectName.OrchestratorService.csproj" />
+    <ProjectReference Include="..\ProjectName.PlannerService\ProjectName.PlannerService.csproj" />
+    <ProjectReference Include="..\ProjectName.ReflectorService\ProjectName.ReflectorService.csproj" />
   </ItemGroup>
 
 </Project>

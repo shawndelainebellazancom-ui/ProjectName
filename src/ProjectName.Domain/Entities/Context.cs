@@ -1,15 +1,12 @@
-﻿using System;
+﻿// src/ProjectName.Prompting/Entities/Context.cs
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ProjectName.Domain.Entities
+namespace ProjectName.Domain.Entities;
+public class Context : EntityBase
 {
-    public class Context : BaseEntity
-    {
-        public string Background { get; set; } = string.Empty;
-        public string Constraints { get; set; } = string.Empty;
-        public ICollection<Prompt> Prompts { get; set; } = new List<Prompt>();
-    }
+    public Guid? PersonaId { get; set; }
+    public Guid? IntentId { get; set; }
+    public List<string> Background { get; set; } = new();
+    public List<string> Environment { get; set; } = new();
+    public List<string> Constraints { get; set; } = new();
 }

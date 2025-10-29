@@ -1,0 +1,58 @@
+/intents:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Intents]
+    operationId: getIntents
+    responses:
+      '200':
+        description: Array of intents
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/Intent'
+            examples:
+              sampleIntents:
+                value:
+                  - id: "22222222-2222-2222-2222-222222222222"
+                    goal: "Summarize document"
+                    scope: "Knowledge Management"
+                    level: "Base"
+  post:
+    tags: [Intents]
+    operationId: createIntent
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/Intent'
+          examples:
+            newIntent:
+              value:
+                goal: "Generate test cases"
+                scope: "QA"
+                level: "Meta"
+    responses:
+      '201': { description: Intent created }
+
+/intents/{id}:
+  $ref: './crud.yaml#/components/pathItems/CrudItem'
+  get:
+    tags: [Intents]
+    operationId: getIntentById
+    responses:
+      '200':
+        description: Intent found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/entities.yaml#/components/schemas/Intent'
+            examples:
+              singleIntent:
+                value:
+                  id: "22222222-2222-2222-2222-222222222222"
+                  goal: "Summarize document"
+                  scope: "Knowledge Management"
+                  level: "Base"
+      '404': { description: Intent not found }

@@ -1,0 +1,39 @@
+/cycles:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Cycles]
+    operationId: getCycles
+    responses:
+      '200':
+        description: Array of cycle events
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/CycleEvent'
+            examples:
+              sampleCycles:
+                value:
+                  - id: "99999999-9999-9999-9999-999999999999"
+                    stage: "Plan"
+                    intentId: "22222222-2222-2222-2222-222222222222"
+                    status: "Started"
+                    timestamp: "2025-10-28T15:00:00Z"
+  post:
+    tags: [Cycles]
+    operationId: createCycle
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/CycleEvent'
+          examples:
+            newCycle:
+              value:
+                stage: "Make"
+                intentId: "22222222-2222-2222-2222-222222222222"
+                status: "Started"
+                timestamp: "2025-10-28T15:05:00Z"
+    responses:
+      '201': { description: Cycle event created }

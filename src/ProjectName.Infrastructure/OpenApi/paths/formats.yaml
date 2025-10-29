@@ -1,0 +1,35 @@
+/formats:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Formats]
+    operationId: getFormats
+    responses:
+      '200':
+        description: Array of formats
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/Format'
+            examples:
+              sampleFormats:
+                value:
+                  - id: "44444444-4444-4444-4444-444444444444"
+                    schema: "OpenAPI"
+                    rules: ["Production-grade"]
+  post:
+    tags: [Formats]
+    operationId: createFormat
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/Format'
+          examples:
+            newFormat:
+              value:
+                schema: "JSON"
+                rules: ["Strict typing"]
+    responses:
+      '201': { description: Format created }

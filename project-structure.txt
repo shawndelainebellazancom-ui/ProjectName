@@ -1,5 +1,6 @@
 ﻿+-- .github
 |   +-- workflows
++-- .prompty
 +-- .template.config
 |   +-- template.json
 +-- design-assets
@@ -18,156 +19,197 @@
 |   |   |   |   |   +-- index.scss
 |   |   |   +-- package.json
 |   |   +-- README.md
++-- docker
 +-- docs
 |   +-- API.md
 |   +-- ARCHITECTURE.md
 +-- scripts
-|   +-- Bootstrap-FullStructure.ps1
-|   +-- Install-Packages.ps1
-|   +-- Setup-Migrations.ps1
-|   +-- Setup-ProjectName.ps1
+|   +-- bootstrap.sh
 +-- src
 |   +-- ProjectName.AppHost
-|   |   +-- Properties
-|   |   |   +-- launchSettings.json
-|   |   +-- AppHost.cs
-|   |   +-- appsettings.Development.json
-|   |   +-- appsettings.json
-|   |   +-- ProjectName.AppHost.csproj
-|   |   +-- ProjectName.AppHost.csproj.user
-|   +-- ProjectName.Application
-|   |   +-- DTOs
-|   |   |   +-- IntentDtos.cs
-|   |   |   +-- PersonaDtos.cs
-|   |   |   +-- PromptDtos.cs
-|   |   +-- Mappings
-|   |   |   +-- IntentMappings.cs
-|   |   |   +-- PersonaMappings.cs
-|   |   |   +-- PromptMappings.cs
-|   |   +-- ProjectName.Application.csproj
-|   +-- ProjectName.Domain
-|   |   +-- Entities
-|   |   |   +-- BaseEntity.cs
-|   |   |   +-- Constraint.cs
-|   |   |   +-- Context.cs
-|   |   |   +-- Format.cs
-|   |   |   +-- Intent.cs
-|   |   |   +-- Persona.cs
-|   |   |   +-- Prompt.cs
-|   |   |   +-- Thought.cs
-|   |   +-- Interfaces
-|   |   |   +-- IRepository.cs
-|   |   |   +-- IUnitOfWork.cs
-|   |   +-- ProjectName.Domain.csproj
-|   +-- ProjectName.Infrastructure
-|   |   +-- Data
-|   |   |   +-- Migrations
-|   |   |   |   +-- 20251028011301_InitialCreate.cs
-|   |   |   |   +-- 20251028011301_InitialCreate.Designer.cs
-|   |   |   |   +-- AppDbContextModelSnapshot.cs
-|   |   |   |   +-- InitialCreate.sql
-|   |   |   +-- AppDbContext.cs
-|   |   +-- Repositories
-|   |   |   +-- Repository.cs
-|   |   |   +-- UnitOfWork.cs
-|   |   +-- ProjectName.Infrastructure.csproj
-|   +-- ProjectName.PromptApi
-|   |   +-- Controllers
-|   |   |   +-- IntentsController.cs
-|   |   |   +-- PersonasController.cs
-|   |   |   +-- PromptsController.cs
-|   |   |   +-- WeatherForecastController.cs
-|   |   +-- HttpTests
-|   |   |   +-- Constraints.http
-|   |   |   +-- Contexts.http
-|   |   |   +-- Formats.http
-|   |   |   +-- Intents.http
-|   |   |   +-- Personas.http
-|   |   |   +-- Prompts.http
-|   |   |   +-- Thoughts.http
 |   |   +-- Properties
 |   |   |   +-- launchSettings.json
 |   |   +-- appsettings.Development.json
 |   |   +-- appsettings.json
 |   |   +-- Program.cs
-|   |   +-- ProjectName.PromptApi.csproj
-|   |   +-- ProjectName.PromptApi.csproj.user
-|   |   +-- ProjectName.PromptApi.http
-|   |   +-- WeatherForecast.cs
+|   |   +-- ProjectName.AppHost.csproj
+|   |   +-- ProjectName.AppHost.csproj.user
+|   +-- ProjectName.Application
+|   |   +-- DTOs
+|   |   |   +-- Personas
+|   |   +-- Mappings
+|   |   |   +-- Contracts.cs
+|   |   |   +-- Mapper.cs
+|   |   +-- Services
+|   |   |   +-- GenericService.cs
+|   |   +-- AssemblyMarker.cs
+|   |   +-- ProjectName.Application.csproj
+|   +-- ProjectName.CheckerService
+|   |   +-- Properties
+|   |   |   +-- launchSettings.json
+|   |   +-- Services
+|   |   |   +-- CheckerServiceImpl.cs
+|   |   +-- appsettings.Development.json
+|   |   +-- appsettings.json
+|   |   +-- Dockerfile
+|   |   +-- Program.cs
+|   |   +-- ProjectName.CheckerService.csproj
+|   |   +-- ProjectName.CheckerService.csproj.user
+|   +-- ProjectName.Contracts
+|   |   +-- checker.proto
+|   |   +-- common.proto
+|   |   +-- maker.proto
+|   |   +-- orchestrator.proto
+|   |   +-- planner.proto
+|   |   +-- ProjectName.Contracts.csproj
+|   |   +-- reflector.proto
+|   +-- ProjectName.Domain
+|   |   +-- Entities
+|   |   |   +-- Constraint.cs
+|   |   |   +-- Context.cs
+|   |   |   +-- Cycle.cs
+|   |   |   +-- EntityBase.cs
+|   |   |   +-- Format.cs
+|   |   |   +-- Intent.cs
+|   |   |   +-- Persona.cs
+|   |   |   +-- Plugin.cs
+|   |   |   +-- Prompt.cs
+|   |   |   +-- Thought.cs
+|   |   +-- Interfaces
+|   |   |   +-- IGenericAgentService.cs
+|   |   |   +-- IGenericRepository.cs
+|   |   |   +-- IGenericService.cs
+|   |   |   +-- IProcessPipeline.cs
+|   |   |   +-- IUnitOfWork.cs
+|   |   +-- ValueObjects
+|   |   |   +-- AgentResult.cs
+|   |   |   +-- CycleResult.cs
+|   |   |   +-- MetaLevel.cs
+|   |   +-- ProjectName.Domain.csproj
+|   +-- ProjectName.Infrastructure
+|   |   +-- OpenApi
+|   |   |   +-- components
+|   |   |   |   +-- entities.yaml
+|   |   |   +-- paths
+|   |   |   |   +-- constraints.yaml
+|   |   |   |   +-- contexts.yaml
+|   |   |   |   +-- crud.yaml
+|   |   |   |   +-- cycles.yaml
+|   |   |   |   +-- formats.yaml
+|   |   |   |   +-- intents.yaml
+|   |   |   |   +-- personas.yaml
+|   |   |   |   +-- plugins.yaml
+|   |   |   |   +-- promptstate.yaml
+|   |   |   |   +-- thoughts.yaml
+|   |   |   +-- openapi.yaml
+|   |   +-- Persistence
+|   |   |   +-- Configurations
+|   |   |   |   +-- ConstraintConfiguration.cs
+|   |   |   |   +-- ContextConfiguration.cs
+|   |   |   |   +-- CycleConfiguration.cs
+|   |   |   |   +-- EntityBaseConfiguration.cs
+|   |   |   |   +-- FormatConfiguration.cs
+|   |   |   |   +-- IntentConfiguration.cs
+|   |   |   |   +-- PersonaConfiguration.cs
+|   |   |   |   +-- PluginConfiguration.cs
+|   |   |   |   +-- PromptConfiguration.cs
+|   |   |   |   +-- ThoughtConfiguration.cs
+|   |   |   +-- AppDbContext.cs
+|   |   +-- Repositories
+|   |   |   +-- GenericRepository.cs
+|   |   |   +-- UnitOfWork.cs
+|   |   +-- ProjectName.Infrastructure.csproj
+|   +-- ProjectName.MakerService
+|   |   +-- Properties
+|   |   |   +-- launchSettings.json
+|   |   +-- Services
+|   |   |   +-- MakerServiceImpl.cs
+|   |   +-- appsettings.Development.json
+|   |   +-- appsettings.json
+|   |   +-- Dockerfile
+|   |   +-- Program.cs
+|   |   +-- ProjectName.MakerService.csproj
+|   |   +-- ProjectName.MakerService.csproj.user
+|   +-- ProjectName.OrchestrationApi
+|   |   +-- Controllers
+|   |   |   +-- BaseController.cs
+|   |   +-- Properties
+|   |   |   +-- launchSettings.json
+|   |   +-- appsettings.Development.json
+|   |   +-- appsettings.json
+|   |   +-- Program.cs
+|   |   +-- ProjectName.OrchestrationApi.csproj
+|   |   +-- ProjectName.OrchestrationApi.csproj.user
+|   |   +-- ProjectName.OrchestrationApi.http
+|   +-- ProjectName.OrchestratorService
+|   |   +-- Properties
+|   |   |   +-- launchSettings.json
+|   |   +-- Services
+|   |   |   +-- OrchestratorServiceImpl.cs
+|   |   +-- appsettings.Development.json
+|   |   +-- appsettings.json
+|   |   +-- Program.cs
+|   |   +-- ProjectName.OrchestratorService.csproj
+|   |   +-- ProjectName.OrchestratorService.csproj.user
+|   +-- ProjectName.PlannerService
+|   |   +-- Properties
+|   |   |   +-- launchSettings.json
+|   |   +-- Protos
+|   |   +-- Services
+|   |   |   +-- PlannerServiceImpl.cs
+|   |   +-- appsettings.Development.json
+|   |   +-- appsettings.json
+|   |   +-- Dockerfile
+|   |   +-- Program.cs
+|   |   +-- ProjectName.PlannerService.csproj
+|   |   +-- ProjectName.PlannerService.csproj.user
+|   +-- ProjectName.ReflectorService
+|   |   +-- Properties
+|   |   |   +-- launchSettings.json
+|   |   +-- Protos
+|   |   |   +-- greet.proto
+|   |   +-- Services
+|   |   |   +-- ReflectorServiceImpl.cs
+|   |   +-- appsettings.Development.json
+|   |   +-- appsettings.json
+|   |   +-- Dockerfile
+|   |   +-- Program.cs
+|   |   +-- ProjectName.ReflectorService.csproj
+|   |   +-- ProjectName.ReflectorService.csproj.user
 |   +-- ProjectName.ServiceDefaults
 |   |   +-- Extensions.cs
 |   |   +-- ProjectName.ServiceDefaults.csproj
-|   +-- ProjectName.Tooling
-|   |   +-- Class1.cs
-|   |   +-- ProjectName.Tooling.csproj
 |   +-- ProjectName.WebApp
 |   |   +-- Components
 |   |   |   +-- Layout
+|   |   |   |   +-- CultureChooser.razor
 |   |   |   |   +-- MainLayout.razor
 |   |   |   |   +-- MainLayout.razor.css
-|   |   |   |   +-- NavMenu.razor
-|   |   |   |   +-- NavMenu.razor.css
 |   |   |   +-- Pages
+|   |   |   |   +-- About.razor
 |   |   |   |   +-- Counter.razor
 |   |   |   |   +-- Error.razor
 |   |   |   |   +-- Home.razor
+|   |   |   |   +-- HomeSvg.razor
 |   |   |   |   +-- Weather.razor
 |   |   |   +-- _Imports.razor
 |   |   |   +-- App.razor
 |   |   |   +-- Routes.razor
+|   |   +-- Controllers
+|   |   |   +-- CultureController.cs
 |   |   +-- Properties
 |   |   |   +-- launchSettings.json
+|   |   +-- Resources
+|   |   |   +-- TelerikMessages.bg-BG.resx
+|   |   |   +-- TelerikMessages.de-DE.resx
+|   |   |   +-- TelerikMessages.Designer.cs
+|   |   |   +-- TelerikMessages.es-ES.resx
+|   |   |   +-- TelerikMessages.resx
+|   |   +-- Services
+|   |   |   +-- ResxLocalizer.cs
 |   |   +-- wwwroot
-|   |   |   +-- lib
-|   |   |   |   +-- bootstrap
-|   |   |   |   |   +-- dist
-|   |   |   |   |   |   +-- css
-|   |   |   |   |   |   |   +-- bootstrap.css
-|   |   |   |   |   |   |   +-- bootstrap.css.map
-|   |   |   |   |   |   |   +-- bootstrap.min.css
-|   |   |   |   |   |   |   +-- bootstrap.min.css.map
-|   |   |   |   |   |   |   +-- bootstrap.rtl.css
-|   |   |   |   |   |   |   +-- bootstrap.rtl.css.map
-|   |   |   |   |   |   |   +-- bootstrap.rtl.min.css
-|   |   |   |   |   |   |   +-- bootstrap.rtl.min.css.map
-|   |   |   |   |   |   |   +-- bootstrap-grid.css
-|   |   |   |   |   |   |   +-- bootstrap-grid.css.map
-|   |   |   |   |   |   |   +-- bootstrap-grid.min.css
-|   |   |   |   |   |   |   +-- bootstrap-grid.min.css.map
-|   |   |   |   |   |   |   +-- bootstrap-grid.rtl.css
-|   |   |   |   |   |   |   +-- bootstrap-grid.rtl.css.map
-|   |   |   |   |   |   |   +-- bootstrap-grid.rtl.min.css
-|   |   |   |   |   |   |   +-- bootstrap-grid.rtl.min.css.map
-|   |   |   |   |   |   |   +-- bootstrap-reboot.css
-|   |   |   |   |   |   |   +-- bootstrap-reboot.css.map
-|   |   |   |   |   |   |   +-- bootstrap-reboot.min.css
-|   |   |   |   |   |   |   +-- bootstrap-reboot.min.css.map
-|   |   |   |   |   |   |   +-- bootstrap-reboot.rtl.css
-|   |   |   |   |   |   |   +-- bootstrap-reboot.rtl.css.map
-|   |   |   |   |   |   |   +-- bootstrap-reboot.rtl.min.css
-|   |   |   |   |   |   |   +-- bootstrap-reboot.rtl.min.css.map
-|   |   |   |   |   |   |   +-- bootstrap-utilities.css
-|   |   |   |   |   |   |   +-- bootstrap-utilities.css.map
-|   |   |   |   |   |   |   +-- bootstrap-utilities.min.css
-|   |   |   |   |   |   |   +-- bootstrap-utilities.min.css.map
-|   |   |   |   |   |   |   +-- bootstrap-utilities.rtl.css
-|   |   |   |   |   |   |   +-- bootstrap-utilities.rtl.css.map
-|   |   |   |   |   |   |   +-- bootstrap-utilities.rtl.min.css
-|   |   |   |   |   |   |   +-- bootstrap-utilities.rtl.min.css.map
-|   |   |   |   |   |   +-- js
-|   |   |   |   |   |   |   +-- bootstrap.bundle.js
-|   |   |   |   |   |   |   +-- bootstrap.bundle.js.map
-|   |   |   |   |   |   |   +-- bootstrap.bundle.min.js
-|   |   |   |   |   |   |   +-- bootstrap.bundle.min.js.map
-|   |   |   |   |   |   |   +-- bootstrap.esm.js
-|   |   |   |   |   |   |   +-- bootstrap.esm.js.map
-|   |   |   |   |   |   |   +-- bootstrap.esm.min.js
-|   |   |   |   |   |   |   +-- bootstrap.esm.min.js.map
-|   |   |   |   |   |   |   +-- bootstrap.js
-|   |   |   |   |   |   |   +-- bootstrap.js.map
-|   |   |   |   |   |   |   +-- bootstrap.min.js
-|   |   |   |   |   |   |   +-- bootstrap.min.js.map
 |   |   |   +-- app.css
+|   |   |   +-- devcraft-ninja-small.svg
 |   |   |   +-- favicon.png
 |   |   +-- appsettings.Development.json
 |   |   +-- appsettings.json
@@ -175,8 +217,10 @@
 |   |   +-- ProjectName.WebApp.csproj
 |   |   +-- ProjectName.WebApp.csproj.user
 +-- test
++-- .dockerignore
 +-- .gitattributes
 +-- .gitignore
++-- aspire-manifest.json
 +-- Directory.Build.props
 +-- Directory.Packages.props
 +-- Get-ProjectPackages.ps1

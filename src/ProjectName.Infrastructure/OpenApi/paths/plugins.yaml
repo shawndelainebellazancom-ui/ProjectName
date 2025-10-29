@@ -1,0 +1,41 @@
+/plugins:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Plugins]
+    operationId: getPlugins
+    responses:
+      '200':
+        description: Array of plugins
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/Plugin'
+            examples:
+              samplePlugins:
+                value:
+                  - id: "88888888-8888-8888-8888-888888888888"
+                    name: "weather-api"
+                    description: "Provides weather data"
+                    openApiUrl: "https://example.com/weather/openapi.yaml"
+                    version: "1.0.0"
+                    isActive: true
+  post:
+    tags: [Plugins]
+    operationId: createPlugin
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/Plugin'
+          examples:
+            newPlugin:
+              value:
+                name: "calendar-api"
+                description: "Provides calendar integration"
+                openApiUrl: "https://example.com/calendar/openapi.yaml"
+                version: "1.0.0"
+                isActive: true
+    responses:
+      '201': { description: Plugin created }

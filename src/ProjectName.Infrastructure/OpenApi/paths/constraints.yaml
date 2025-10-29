@@ -1,0 +1,35 @@
+/constraints:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Constraints]
+    operationId: getConstraints
+    responses:
+      '200':
+        description: Array of constraints
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/Constraints'
+            examples:
+              sampleConstraints:
+                value:
+                  - id: "55555555-5555-5555-5555-555555555555"
+                    name: "Runtime Rules"
+                    boundaries: ["No secrets in code"]
+  post:
+    tags: [Constraints]
+    operationId: createConstraint
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/Constraints'
+          examples:
+            newConstraint:
+              value:
+                name: "Security"
+                boundaries: ["No localStorage"]
+    responses:
+      '201': { description: Constraint created }

@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.OrchestratorService";
+
+package projectname.v1.orchestrator;
+
+import "common.proto";
+import "planner.proto";
+import "maker.proto";
+import "checker.proto";
+import "reflector.proto";
+
+service Orchestrator {
+  rpc StartCycle (StartCycleRequest) returns (CycleResponse);
+  rpc AdvanceCycle (AdvanceCycleRequest) returns (CycleResponse);
+  rpc GetCycle (GetCycleRequest) returns (CycleResponse);
+
+  // One-shot orchestration
+  rpc RunCycle (RunCycleRequest) returns (RunCycleResponse);
+}
+
+// --- Requests & Responses ---
+
+message StartCycleRequest {
+  projectname.v1.common.CycleMeta meta = 1;
+  string goal = 2;
+  projectname.v1.common.EntityRef entity = 3;
+  projectname.v1.common.Context context = 4;
+  projectname.v1.common.StrategySet strategies = 5;
+  projectname.v1.common.CapabilitySet capabilities = 6;
+}
+
+message AdvanceCycleRequest {
+  string cycle_id = 1;
+  string next_stage = 2; // planner|maker|checker|reflector|optimizer|orchestrator
+}
+
+message GetCycleRequest {
+  string cycle_id = 1;
+}
+
+message CycleResponse {
+  projectname.v1.common.CycleMeta meta = 1;
+  projectname.v1.common.Outcome outcome = 2;
+  repeated projectname.v1.common.Trace traces = 3;
+  repeated projectname.v1.common.Resource artifacts = 4;
+  projectname.v1.common.Error error = 5;
+  Proposal proposal = 6;
+}
+
+message RunCycleRequest {
+  projectname.v1.common.CycleMeta meta = 1;
+  string goal = 2;
+  projectname.v1.common.EntityRef entity = 3;
+  projectname.v1.common.Context context = 4;
+  projectname.v1.common.StrategySet strategies = 5;
+  projectname.v1.common.CapabilitySet capabilities = 6;
+}
+
+message RunCycleResponse {
+  projectname.v1.common.CycleMeta meta = 1;
+  projectname.v1.common.Outcome outcome = 2;
+  repeated projectname.v1.common.Trace traces = 3;
+  repeated projectname.v1.common.Resource artifacts = 4;
+  projectname.v1.common.Error error = 5;
+  Proposal proposal = 6;
+}
+
+// --- Proposal definition ---
+
+message Proposal {
+  string orchestrator_id = 1;
+  projectname.v1.planner.PlanResponse planner = 2;
+  projectname.v1.maker.MakeResponse maker = 3;
+  projectname.v1.checker.CheckResponse checker = 4;
+  projectname.v1.reflector.ReflectResponse reflector = 5;
+  projectname.v1.common.Outcome outcome = 6;
+}

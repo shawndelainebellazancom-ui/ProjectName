@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
+﻿using Microsoft.EntityFrameworkCore.Storage;
 using ProjectName.Domain.Entities;
 using ProjectName.Domain.Interfaces;
-using ProjectName.Infrastructure.Data;
+using ProjectName.Infrastructure.Persistence;
+using ProjectName.Infrastructure.Persistence.ProjectName.Infrastructure.Persistence;
 
 namespace ProjectName.Infrastructure.Repositories;
 
@@ -10,38 +10,25 @@ public class UnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext _context;
     private IDbContextTransaction? _transaction;
-    private readonly Dictionary<Type, object> _repositories = [];
+    private readonly Dictionary<Type, object> _repositories = new();
 
     public UnitOfWork(AppDbContext context)
     {
         _context = context;
-        Prompts = new Repository<Prompt>(context);
-        Personas = new Repository<Persona>(context);
-        Intents = new Repository<Intent>(context);
-        Contexts = new Repository<Context>(context);
-        Formats = new Repository<Format>(context);
-        Constraints = new Repository<Constraint>(context);
-        Thoughts = new Repository<Thought>(context);
     }
 
-    public IRepository<Prompt> Prompts { get; }
-    public IRepository<Persona> Personas { get; }
-    public IRepository<Intent> Intents { get; }
-    public IRepository<Context> Contexts { get; }
-    public IRepository<Format> Formats { get; }
-    public IRepository<Constraint> Constraints { get; }
-    public IRepository<Thought> Thoughts { get; }
-
-    public IRepository<T> Repository<T>() where T : BaseEntity
+    public IGenericRepository<TEntity> Repository<TEntity>() where TEntity : EntityBase
     {
-        if (_repositories.TryGetValue(typeof(T), out var repository))
+        var type = typeof(TEntity);
+
+        if (_repositories.TryGetValue(type, out var repo))
         {
-            return (IRepository<T>)repository;
+            return (IGenericRepository<TEntity>)repo;
         }
 
-        var newRepository = new Repository<T>(_context);
-        _repositories.Add(typeof(T), newRepository);
-        return newRepository;
+        var newRepo = new GenericRepository<TEntity>(_context);
+        _repositories[type] = newRepo;
+        return newRepo;
     }
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -51,14 +38,26 @@ public class UnitOfWork : IUnitOfWork
 
     public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
     {
+        if (_transaction != null) return;
         _transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
     }
 
     public async Task CommitTransactionAsync(CancellationToken cancellationToken = default)
     {
-        if (_transaction != null)
+        if (_transaction == null) return;
+
+        try
         {
+            await _context.SaveChangesAsync(cancellationToken);
             await _transaction.CommitAsync(cancellationToken);
+        }
+        catch
+        {
+            await RollbackTransactionAsync(cancellationToken);
+            throw;
+        }
+        finally
+        {
             await _transaction.DisposeAsync();
             _transaction = null;
         }
@@ -66,12 +65,11 @@ public class UnitOfWork : IUnitOfWork
 
     public async Task RollbackTransactionAsync(CancellationToken cancellationToken = default)
     {
-        if (_transaction != null)
-        {
-            await _transaction.RollbackAsync(cancellationToken);
-            await _transaction.DisposeAsync();
-            _transaction = null;
-        }
+        if (_transaction == null) return;
+
+        await _transaction.RollbackAsync(cancellationToken);
+        await _transaction.DisposeAsync();
+        _transaction = null;
     }
 
     public void Dispose()
@@ -79,4 +77,13 @@ public class UnitOfWork : IUnitOfWork
         _transaction?.Dispose();
         _context.Dispose();
     }
-}   
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_transaction != null)
+        {
+            await _transaction.DisposeAsync();
+        }
+        await _context.DisposeAsync();
+    }
+}

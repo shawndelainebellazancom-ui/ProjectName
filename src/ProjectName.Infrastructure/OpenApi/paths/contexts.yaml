@@ -1,0 +1,35 @@
+/contexts:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Contexts]
+    operationId: getContexts
+    responses:
+      '200':
+        description: Array of contexts
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/Context'
+            examples:
+              sampleContexts:
+                value:
+                  - id: "33333333-3333-3333-3333-333333333333"
+                    background: ["Design spec"]
+                    environment: [".NET 8 runtime"]
+  post:
+    tags: [Contexts]
+    operationId: createContext
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/Context'
+          examples:
+            newContext:
+              value:
+                background: ["API contract"]
+                environment: ["Docker"]
+    responses:
+      '201': { description: Context created }

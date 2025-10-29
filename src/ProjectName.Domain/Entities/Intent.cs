@@ -1,16 +1,13 @@
-﻿    using System;
+﻿// src/ProjectName.Prompting/Entities/Intent.cs
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ProjectName.Domain.Entities
+namespace ProjectName.Domain.Entities;
+public class Intent : EntityBase
 {
-    public class Intent : BaseEntity
-    {
-        public string Goal { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty;
-        public ICollection<Prompt> Prompts { get; set; } = new List<Prompt>();
-    }
-
+    public required string Goal { get; set; }
+    public string? Description { get; set; }
+    public required string Scope { get; set; }
+    public required string Level { get; set; } // Base, Meta, MetaMeta, MetaMetaMeta
+    public Guid? ParentIntentId { get; set; }
+    public List<string> Tags { get; set; } = new();
 }

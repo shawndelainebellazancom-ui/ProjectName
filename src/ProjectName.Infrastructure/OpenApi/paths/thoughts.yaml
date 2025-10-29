@@ -1,0 +1,35 @@
+/thoughts:
+  $ref: './crud.yaml#/components/pathItems/CrudCollection'
+  get:
+    tags: [Thoughts]
+    operationId: getThoughts
+    responses:
+      '200':
+        description: Array of thoughts
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/entities.yaml#/components/schemas/Thought'
+            examples:
+              sampleThoughts:
+                value:
+                  - id: "66666666-6666-6666-6666-666666666666"
+                    model: "ChainOfThought"
+                    steps: ["Parse input", "Generate summary"]
+  post:
+    tags: [Thoughts]
+    operationId: createThought
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: '../components/entities.yaml#/components/schemas/Thought'
+          examples:
+            newThought:
+              value:
+                model: "TreeOfThought"
+                steps: ["Branch reasoning"]
+    responses:
+      '201': { description: Thought created }
