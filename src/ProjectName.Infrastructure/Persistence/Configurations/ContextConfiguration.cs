@@ -7,23 +7,34 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectName.Infrastructure.Persistence.Configurations
+namespace ProjectName.Infrastructure.Persistence.Configurations;
+
+public class ContextConfiguration : IEntityTypeConfiguration<Context>
 {
-    public class ContextConfiguration : EntityBaseConfiguration<Context>
+    public void Configure(EntityTypeBuilder<Context> builder)
     {
-        public override void Configure(EntityTypeBuilder<Context> builder)
-        {
-            base.Configure(builder);
+        builder.ToTable("Contexts");
+        builder.HasKey(c => c.Id);
 
-            builder.ToTable("Contexts");
-            builder.HasOne<Persona>()
-                   .WithMany()
-                   .HasForeignKey(c => c.PersonaId);
+        builder.Property(c => c.BackgroundJson).HasColumnType("jsonb");
+        builder.Property(c => c.EnvironmentJson).HasColumnType("jsonb");
+        builder.Property(c => c.ConstraintsJson).HasColumnType("jsonb");
+        builder.Property(c => c.DependenciesJson).HasColumnType("jsonb");
+        builder.Property(c => c.MetadataJson).HasColumnType("jsonb");
 
-            builder.HasOne<Intent>()
-                   .WithMany()
-                   .HasForeignKey(c => c.IntentId);
-        }
+        // Relationships
+        builder.HasOne(c => c.Persona)
+               .WithMany()
+               .HasForeignKey(c => c.PersonaId)
+               .OnDelete(DeleteBehavior.SetNull);
+
+        builder.HasOne(c => c.Intent)
+               .WithMany()
+               .HasForeignKey(c => c.IntentId)
+               .OnDelete(DeleteBehavior.SetNull);
+
+        // Indexes
+        builder.HasIndex(c => c.PersonaId);
+        builder.HasIndex(c => c.IntentId);
     }
-
 }

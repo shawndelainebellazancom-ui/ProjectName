@@ -1,31 +1,42 @@
 using Grpc.Core;
-using ProjectName.Common;
-
+using Microsoft.Extensions.Logging;
+using ProjectName.Application.Agents;
 
 namespace ProjectName.MakerService.Services;
+
 public class MakerServiceImpl : Maker.MakerBase
 {
-    public override Task<MakeResponse> Make(MakeRequest request, ServerCallContext context)
+    private readonly MakerAgent _maker;
+    private readonly ILogger<MakerServiceImpl> _logger;
+
+    public MakerServiceImpl(MakerAgent maker, ILogger<MakerServiceImpl> logger)
     {
-        var artifact = new Artifact
+        _maker = maker;
+        _logger = logger;
+    }
+
+    public override async Task<MakeResponse> Make(MakeRequest request, ServerCallContext context)
+    {
+        try
         {
-            Resource = new Resource
+            var resp = await _maker.ExecuteAsync(request, context.CancellationToken);
+            var outResp = new MakeResponse
             {
-                Label = "Plan-Artifact.json",
-                Kind = "document",
-                Status = "complete",
-                Content = "{ \"plan\": \"skeletal\" }"
+                Status = resp?.Status ?? "Success",
+                Reason = resp?.Reason ?? "Made"
+            };
+
+            if (resp?.Artifacts != null)
+            {
+                outResp.Artifacts.AddRange(resp.Artifacts);
             }
-        };
 
-        var outcome = new Outcome
+            return outResp;
+        }
+        catch (Exception ex)
         {
-            Status = Outcome.Types.Status.Success,
-            Reason = "Artifact produced"
-        };
-
-        var response = new MakeResponse { Outcome = outcome };
-        response.Artifacts.Add(artifact);
-        return Task.FromResult(response);
+            _logger.LogError(ex, "Maker failed");
+            return new MakeResponse { Status = "Failed", Reason = ex.Message };
+        }
     }
 }

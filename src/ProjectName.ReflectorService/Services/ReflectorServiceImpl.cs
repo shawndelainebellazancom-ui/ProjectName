@@ -1,28 +1,42 @@
 using Grpc.Core;
-using ProjectName.Common;
-using ProjectName.ReflectorService;
+using Microsoft.Extensions.Logging;
+using ProjectName.Application.Agents;
 
 namespace ProjectName.ReflectorService.Services;
+
 public class ReflectorServiceImpl : Reflector.ReflectorBase
 {
-    public override Task<ReflectResponse> Reflect(ReflectRequest request, ServerCallContext context)
+    private readonly ReflectorAgent _reflector;
+    private readonly ILogger<ReflectorServiceImpl> _logger;
+
+    public ReflectorServiceImpl(ReflectorAgent reflector, ILogger<ReflectorServiceImpl> logger)
     {
-        var passed = request.Check?.Passed ?? false;
+        _reflector = reflector;
+        _logger = logger;
+    }
 
-        var nextGoal = passed
-            ? "Advance to Maker with refined plan"
-            : "Re-plan with explicit constraint coverage";
-
-        var outcome = new Outcome
+    public override async Task<ReflectResponse> Reflect(ReflectRequest request, ServerCallContext context)
+    {
+        try
         {
-            Status = Outcome.Types.Status.Success,
-            Reason = "Reflection produced next intent"
-        };
+            var resp = await _reflector.ExecuteAsync(request, context.CancellationToken);
+            var outResp = new ReflectResponse
+            {
+                Result = resp?.Result ?? string.Empty,
+                NextGoal = resp?.NextGoal ?? string.Empty
+            };
 
-        return Task.FromResult(new ReflectResponse
+            if (resp?.Outcome != null)
+            {
+                outResp.Outcome = resp.Outcome;
+            }
+
+            return outResp;
+        }
+        catch (Exception ex)
         {
-            NextGoal = nextGoal,
-            Outcome = outcome
-        });
+            _logger.LogError(ex, "Reflector failed");
+            return new ReflectResponse { Result = string.Empty, NextGoal = string.Empty };
+        }
     }
 }

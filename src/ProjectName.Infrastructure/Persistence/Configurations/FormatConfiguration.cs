@@ -1,37 +1,33 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ProjectName.Domain.Entities;
-using ProjectName.Infrastructure.Persistence;
-using ProjectName.Infrastructure.Persistence.Configurations;
 
-public class FormatConfiguration : EntityBaseConfiguration<Format>
+namespace ProjectName.Infrastructure.Persistence.Configurations;
+
+public class FormatConfiguration : IEntityTypeConfiguration<Format>
 {
-    public override void Configure(EntityTypeBuilder<Format> builder)
+    public void Configure(EntityTypeBuilder<Format> builder)
     {
-        base.Configure(builder);
-
-
         builder.ToTable("Formats");
+        builder.HasKey(f => f.Id);
 
-        builder.Property(f => f.Schema).IsRequired().HasMaxLength(200);
+        builder.Property(f => f.Schema).IsRequired().HasMaxLength(100);
+        builder.Property(f => f.OutputType).HasMaxLength(100);
 
-        builder.Property(f => f.Observability)
-               .HasConversion(
-                   v => string.Join(";", v),
-                   v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).ToList()
-               )
-               .Metadata.SetValueComparer(ValueComparers.StringList);
+        builder.Property(f => f.RulesJson).HasColumnType("jsonb");
+        builder.Property(f => f.SectionsJson).HasColumnType("jsonb");
+        builder.Property(f => f.ObservabilityJson).HasColumnType("jsonb");
+        builder.Property(f => f.MetadataJson).HasColumnType("jsonb");
 
-        builder.Property(f => f.Rules)
-               .HasConversion(
-                   v => string.Join(";", v),
-                   v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).ToList()
-               )
-               .Metadata.SetValueComparer(ValueComparers.StringList);
-
-
-        builder.HasOne<Intent>()
+        // Relationships
+        builder.HasOne(f => f.Intent)
                .WithMany()
-               .HasForeignKey(f => f.IntentId);
+               .HasForeignKey(f => f.IntentId)
+               .OnDelete(DeleteBehavior.SetNull);
+
+        // Indexes
+        builder.HasIndex(f => f.Schema);
     }
 }

@@ -1,35 +1,30 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ProjectName.Domain.Entities;
-using YourProject.Persistence.Configurations;
 
 namespace ProjectName.Infrastructure.Persistence.Configurations;
-public class PersonaConfiguration : EntityBaseConfiguration<Persona>
+
+public class PersonaConfiguration : IEntityTypeConfiguration<Persona>
 {
-    public override void Configure(EntityTypeBuilder<Persona> builder)
+    public void Configure(EntityTypeBuilder<Persona> builder)
     {
-        base.Configure(builder);
-
         builder.ToTable("Personas");
+        builder.HasKey(p => p.Id);
 
-        builder.Property(p => p.Role).IsRequired().HasMaxLength(100);
+        builder.Property(p => p.Role).IsRequired().HasMaxLength(200);
         builder.Property(p => p.Name).IsRequired().HasMaxLength(200);
-        builder.Property(p => p.Voice).IsRequired().HasMaxLength(200);
+        builder.Property(p => p.Voice).HasMaxLength(500);
+        builder.Property(p => p.MetaLevel).HasMaxLength(50);
 
-        builder.Property(p => p.MetaLevel).IsRequired();
-        builder.Property(p => p.Expertise)
-               .HasConversion(
-                   v => string.Join(";", v),
-                   v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).ToList()
-               )
-               .Metadata.SetValueComparer(ValueComparers.StringList);
+        // JSON columns (PostgreSQL jsonb)
+        builder.Property(p => p.ExpertiseJson).HasColumnType("jsonb");
+        builder.Property(p => p.StageAffinityJson).HasColumnType("jsonb");
+        builder.Property(p => p.ConstraintsJson).HasColumnType("jsonb");
+        builder.Property(p => p.MetadataJson).HasColumnType("jsonb");
 
-        builder.Property(p => p.StageAffinity)
-               .HasConversion(
-                   v => string.Join(";", v),
-                   v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).ToList()
-               )
-               .Metadata.SetValueComparer(ValueComparers.StringList);
-
+        // Indexes for performance
+        builder.HasIndex(p => p.Role);
+        builder.HasIndex(p => p.MetaLevel);
+        builder.HasIndex(p => new { p.IsActive, p.IsDeleted });
     }
 }

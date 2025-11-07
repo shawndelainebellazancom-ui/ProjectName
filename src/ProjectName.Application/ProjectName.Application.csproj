@@ -4,20 +4,18 @@
 	<ItemGroup>
 		<PackageReference Include="AutoMapper" />
 		<PackageReference Include="MediatR" />
-		<PackageReference Include="FluentValidation" />
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
 		<PackageReference Include="Microsoft.Agents.AI" />
-		<PackageReference Include="Microsoft.Extensions.AI" />
+		<PackageReference Include="Microsoft.Agents.AI.Workflows" />
 		<PackageReference Include="Microsoft.SemanticKernel" />
+		<PackageReference Include="OllamaSharp" />
 	</ItemGroup>
 	<ItemGroup>
 		<!-- Reference the Source Generator project -->
 
 		<!-- Reference Domain project for entities -->
+		<ProjectReference Include="..\ProjectName.Contracts\ProjectName.Contracts.csproj" />
 		<ProjectReference Include="..\ProjectName.Domain\ProjectName.Domain.csproj" />
-	</ItemGroup>
-	<ItemGroup>
-	  <Folder Include="DTOs\Personas\" />
 	</ItemGroup>
 
 	

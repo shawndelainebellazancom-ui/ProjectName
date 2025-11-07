@@ -7,26 +7,32 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectName.Infrastructure.Persistence.Configurations
+namespace ProjectName.Infrastructure.Persistence.Configurations;
+
+public class IntentConfiguration : IEntityTypeConfiguration<Intent>
 {
-    public class IntentConfiguration : EntityBaseConfiguration<Intent>
+    public void Configure(EntityTypeBuilder<Intent> builder)
     {
-        public override void Configure(EntityTypeBuilder<Intent> builder)
-        {
-            base.Configure(builder);
+        builder.ToTable("Intents");
+        builder.HasKey(i => i.Id);
 
-            builder.ToTable("Intents");
+        builder.Property(i => i.Goal).IsRequired().HasMaxLength(1000);
+        builder.Property(i => i.Description).HasMaxLength(2000);
+        builder.Property(i => i.Scope).IsRequired().HasMaxLength(500);
+        builder.Property(i => i.Level).IsRequired().HasMaxLength(50);
 
+        builder.Property(i => i.TagsJson).HasColumnType("jsonb");
+        builder.Property(i => i.MetadataJson).HasColumnType("jsonb");
 
-            builder.Property(i => i.Goal).IsRequired().HasMaxLength(500);
-            builder.Property(i => i.Scope).IsRequired().HasMaxLength(200);
-            builder.Property(i => i.Level).IsRequired();
+        // Self-referencing relationship
+        builder.HasOne(i => i.ParentIntent)
+               .WithMany(i => i.ChildIntents)
+               .HasForeignKey(i => i.ParentIntentId)
+               .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasOne<Intent>()
-                   .WithMany()
-                   .HasForeignKey(i => i.ParentIntentId)
-                   .OnDelete(DeleteBehavior.Restrict);
-        }
+        // Indexes
+        builder.HasIndex(i => i.Level);
+        builder.HasIndex(i => i.ParentIntentId);
+        builder.HasIndex(i => new { i.IsActive, i.IsDeleted });
     }
-
 }

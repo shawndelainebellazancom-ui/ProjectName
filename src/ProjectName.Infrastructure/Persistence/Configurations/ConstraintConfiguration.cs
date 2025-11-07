@@ -3,42 +3,37 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ProjectName.Domain.Entities;
 using ProjectName.Infrastructure.Persistence;
 
-namespace ProjectName.Infrastructure.Persistence.Configurations
+namespace ProjectName.Infrastructure.Persistence.Configurations;
+
+public class ConstraintConfiguration : IEntityTypeConfiguration<Constraint>
 {
-    public class ConstraintConfiguration : EntityBaseConfiguration<Constraint>
+    public void Configure(EntityTypeBuilder<Constraint> builder)
     {
-        public override void Configure(EntityTypeBuilder<Constraint> builder)
-        {
-            base.Configure(builder);
+        builder.ToTable("Constraints");
+        builder.HasKey(c => c.Id);
 
-            builder.ToTable("Constraints");
+        builder.Property(c => c.Name).IsRequired().HasMaxLength(200);
+        builder.Property(c => c.Description).HasMaxLength(1000);
+        builder.Property(c => c.ConstraintType).HasMaxLength(100);
 
-            // Properties
-            builder.Property(c => c.Name)
-                   .IsRequired()
-                   .HasMaxLength(200);
+        builder.Property(c => c.BoundariesJson).HasColumnType("jsonb");
+        builder.Property(c => c.RequirementsJson).HasColumnType("jsonb");
+        builder.Property(c => c.MetadataJson).HasColumnType("jsonb");
 
-            builder.Property(c => c.Boundaries)
-                   .HasConversion(
-                       v => string.Join(";", v),
-                       v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).ToList()
-                   )
-                   .Metadata.SetValueComparer(ValueComparers.StringList);
+        // Relationships
+        builder.HasOne(c => c.Persona)
+               .WithMany()
+               .HasForeignKey(c => c.PersonaId)
+               .OnDelete(DeleteBehavior.SetNull);
 
-            builder.Property(c => c.Requirements)
-                   .HasConversion(
-                       v => string.Join(";", v),
-                       v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).ToList()
-                   )
-                   .Metadata.SetValueComparer(ValueComparers.StringList);
+        builder.HasOne(c => c.Intent)
+               .WithMany()
+               .HasForeignKey(c => c.IntentId)
+               .OnDelete(DeleteBehavior.SetNull);
 
-            builder.HasOne<Persona>()
-                   .WithMany()
-                   .HasForeignKey(c => c.PersonaId);
-
-            builder.HasOne<Intent>()
-                   .WithMany()
-                   .HasForeignKey(c => c.IntentId);
-        }
+        // Indexes
+        builder.HasIndex(c => c.ConstraintType);
+        builder.HasIndex(c => c.PersonaId);
+        builder.HasIndex(c => c.IntentId);
     }
 }

@@ -1,0 +1,105 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ============================================================ -->
+    <!-- ASPIRE ORCHESTRATION (9.5.2 - Latest Stable Oct 23, 2025) -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Hosting" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Hosting.Redis" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Hosting.Ollama" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Npgsql" Version="9.5.2" />
+    <PackageVersion Include="Aspire.StackExchange.Redis" Version="9.5.2" />
+    <PackageVersion Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="9.5.2" />
+
+    <!-- ============================================================ -->
+    <!-- SEMANTIC KERNEL (1.67.0 - Latest Stable Nov 3, 2025) -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="Microsoft.SemanticKernel" Version="1.67.0" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Abstractions" Version="1.67.0" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Core" Version="1.67.0" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Connectors.AzureOpenAI" Version="1.67.0" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Connectors.OpenAI" Version="1.67.0" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Connectors.Ollama" Version="1.67.0-alpha" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Agents.Core" Version="1.67.0-alpha" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Agents.OpenAI" Version="1.67.0-alpha" />
+    <PackageVersion Include="Microsoft.SemanticKernel.Prompty" Version="1.67.0-alpha" />
+
+    <!-- ============================================================ -->
+    <!-- ENTITY FRAMEWORK CORE (.NET 10 Compatible) -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.0" />
+
+    <!-- ============================================================ -->
+    <!-- GRPC & PROTOBUF -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="Grpc.AspNetCore" Version="2.69.0" />
+    <PackageVersion Include="Grpc.AspNetCore.Server.Reflection" Version="2.69.0" />
+    <PackageVersion Include="Grpc.Tools" Version="2.69.0" />
+    <PackageVersion Include="Google.Protobuf" Version="3.29.0" />
+
+    <!-- ============================================================ -->
+    <!-- TELERIK UI FOR BLAZOR (11.3.0 - Latest Stable Oct 21, 2025) -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="Telerik.UI.for.Blazor" Version="11.3.0" />
+    <PackageVersion Include="Telerik.Documents.Core" Version="2025.3.1021" />
+    <PackageVersion Include="Telerik.Documents.Fixed" Version="2025.3.1021" />
+    <PackageVersion Include="Telerik.Documents.Spreadsheet" Version="2025.3.1021" />
+
+    <!-- ============================================================ -->
+    <!-- SECURITY & IDENTITY -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="Azure.Identity" Version="1.13.1" />
+    <PackageVersion Include="Azure.Security.KeyVault.Secrets" Version="4.8.0" />
+    <PackageVersion Include="Microsoft.Identity.Web" Version="3.4.0" />
+    <PackageVersion Include="Microsoft.Identity.Web.UI" Version="3.4.0" />
+
+    <!-- ============================================================ -->
+    <!-- AUTOMAPPER -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="AutoMapper" Version="13.0.1" />
+    <PackageVersion Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="13.0.1" />
+
+    <!-- ============================================================ -->
+    <!-- OPENTELEMETRY (Observability) -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="OpenTelemetry" Version="1.10.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.Console" Version="1.10.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.10.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.10.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.10.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.10.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.10.0" />
+
+    <!-- ============================================================ -->
+    <!-- UTILITIES -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageVersion Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+    <PackageVersion Include="FluentValidation" Version="11.11.0" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.0" />
+    <PackageVersion Include="MediatR" Version="13.1.0" />
+
+    <!-- ============================================================ -->
+    <!-- TESTING -->
+    <!-- ============================================================ -->
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.0.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageVersion Include="Moq" Version="4.20.72" />
+    <PackageVersion Include="FluentAssertions" Version="7.0.0" />
+    <PackageVersion Include="Testcontainers" Version="4.0.0" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.0.0" />
+  </ItemGroup>
+</Project>

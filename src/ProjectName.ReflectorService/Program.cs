@@ -1,3 +1,4 @@
+using Microsoft.SemanticKernel;
 using ProjectName.ReflectorService.Services;
 using ProjectName.ServiceDefaults;
 
@@ -7,6 +8,13 @@ builder.AddServiceDefaults();
 
 // Add services to the container.
 builder.Services.AddGrpc();
+// Register Semantic Kernel singleton and ReflectorAgent
+builder.Services.AddSingleton<Microsoft.SemanticKernel.Kernel>(sp =>
+{
+	var kb = Microsoft.SemanticKernel.Kernel.CreateBuilder();
+	return kb.Build();
+});
+builder.Services.AddScoped<ProjectName.Application.Agents.ReflectorAgent>();
 
 var app = builder.Build();
 

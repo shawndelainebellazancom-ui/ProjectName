@@ -2,7 +2,6 @@
 using ProjectName.Domain.Entities;
 using ProjectName.Domain.Interfaces;
 using ProjectName.Infrastructure.Persistence;
-using ProjectName.Infrastructure.Persistence.ProjectName.Infrastructure.Persistence;
 using System.Linq.Expressions;
 
 namespace ProjectName.Infrastructure.Repositories;

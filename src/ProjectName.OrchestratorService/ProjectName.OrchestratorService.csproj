@@ -4,16 +4,46 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>preview</LangVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Threading" />
+    <Using Include="System.Threading.Tasks" />
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <Using Include="ProjectName.Infrastructure.Persistence" />
+    <Using Include="ProjectName.Infrastructure.Repositories" />
+    <Using Include="ProjectName.Domain.Interfaces" />
+    <Using Include="ProjectName.Application.Agents" />
+    <Using Include="ProjectName.Application.Services" />
+    <Using Include="ProjectName.ServiceDefaults" />
+    <Using Include="ProjectName.CheckerService" />
+    <Using Include="ProjectName.MakerService" />
+    <Using Include="ProjectName.PlannerService" />
+    <Using Include="ProjectName.ReflectorService" />
+    <Using Include="ProjectName.OrchestratorService.Services" />
+  </ItemGroup>
 
 
   <ItemGroup>
-    <PackageReference Include="Grpc.AspNetCore"/>
+    <PackageReference Include="Grpc.AspNetCore" />
+    <PackageReference Include="Aspire.Npgsql" />
+    <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Aspire.StackExchange.Redis" />
+    <PackageReference Include="Microsoft.SemanticKernel" />
   </ItemGroup>
 
   <ItemGroup>
 	  <ProjectReference Include="..\ProjectName.Application\ProjectName.Application.csproj" />
+	  <ProjectReference Include="..\ProjectName.Infrastructure\ProjectName.Infrastructure.csproj" />
 	  <ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
+	  <ProjectReference Include="..\ProjectName.Contracts\ProjectName.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

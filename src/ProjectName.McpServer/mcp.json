@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "PMCRO Cognitive Loop",
+  "description": "VS Code integration for PMCRO cognitive loop services",
+  "tools": [
+    {
+      "name": "ExecuteWorkflow",
+      "description": "Starts a new cognitive cycle with the given intent",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "description": "The ID of the intent to process"
+          }
+        },
+        "required": ["intentId"]
+      }
+    },
+    {
+      "name": "QueryTrail",
+      "description": "Queries the current state of a cognitive cycle",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cycleId": {
+            "type": "string",
+            "description": "The ID of the cycle to query"
+          }
+        },
+        "required": ["cycleId"]
+      }
+    },
+    {
+      "name": "GeneratePrompt",
+      "description": "Generates a prompt from a template and context",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "template": {
+            "type": "string",
+            "description": "The prompt template"
+          },
+          "context": {
+            "type": "object",
+            "description": "Context variables for template interpolation"
+          }
+        },
+        "required": ["template"]
+      }
+    }
+  ]
+}

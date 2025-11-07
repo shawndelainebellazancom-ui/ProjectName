@@ -10,7 +10,6 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<Protobuf Include="common.proto" GrpcServices="None" />
 		<Protobuf Include="planner.proto" GrpcServices="Both" AdditionalImportDirs="." />
 		<Protobuf Include="maker.proto" GrpcServices="Both" AdditionalImportDirs="." />
 		<Protobuf Include="checker.proto" GrpcServices="Both" AdditionalImportDirs="." />

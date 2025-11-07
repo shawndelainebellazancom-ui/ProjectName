@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Contracts.Checker";
+
+package checker;
+
+// ============================================================================
+// CHECKER SERVICE - Validates artifacts
+// ============================================================================
+
+service CheckerService {
+  // Execute validation
+  rpc ExecuteCheck (CheckRequest) returns (CheckResponse);
+  
+  // Get validation status
+  rpc GetCheckStatus (CheckStatusRequest) returns (CheckStatusResponse);
+  
+  // Stream validation progress
+  rpc StreamCheckProgress (CheckProgressRequest) returns (stream CheckProgressUpdate);
+}
+
+// ============================================================================
+// MESSAGES
+// ============================================================================
+
+message CheckRequest {
+  string intent_id = 1;
+  repeated Artifact artifacts = 2;
+  repeated string constraints = 3;
+}
+
+message Artifact {
+  string type = 1;
+  string path = 2;
+  string content = 3;
+  string language = 4;
+}
+
+message CheckResponse {
+  bool success = 1;
+  string overall_status = 2; // PASS, FAIL
+  repeated ValidationResult validations = 3;
+  string thought_id = 4;
+  string error_message = 5;
+  map<string, string> metadata = 6;
+}
+
+message ValidationResult {
+  string artifact_path = 1;
+  string status = 2; // PASS, FAIL
+  repeated ValidationIssue issues = 3;
+}
+
+message ValidationIssue {
+  string severity = 1; // Critical, High, Medium, Low
+  string message = 2;
+  int32 line = 3;
+  string recommendation = 4;
+}
+
+message CheckStatusRequest {
+  string intent_id = 1;
+}
+
+message CheckStatusResponse {
+  string status = 1; // InProgress, Completed, Failed
+  int32 artifacts_validated = 2;
+  int32 progress_percentage = 3;
+}
+
+message CheckProgressRequest {
+  string intent_id = 1;
+}
+
+message CheckProgressUpdate {
+  string current_artifact = 1;
+  int32 progress_percentage = 2;
+  string message = 3;
+}

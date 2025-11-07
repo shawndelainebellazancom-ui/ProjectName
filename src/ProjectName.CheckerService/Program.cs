@@ -1,3 +1,4 @@
+using Microsoft.SemanticKernel;
 using ProjectName.CheckerService.Services;
 using ProjectName.ServiceDefaults;
 
@@ -7,6 +8,13 @@ builder.AddServiceDefaults();
 
 // Add services to the container.
 builder.Services.AddGrpc();
+// Register Semantic Kernel singleton and CheckerAgent
+builder.Services.AddSingleton<Microsoft.SemanticKernel.Kernel>(sp =>
+{
+	var kb = Microsoft.SemanticKernel.Kernel.CreateBuilder();
+	return kb.Build();
+});
+builder.Services.AddScoped<ProjectName.Application.Agents.CheckerAgent>();
 
 var app = builder.Build();
 

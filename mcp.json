@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.strangeloop.ai/mcp.schema.json",
+  "id": "projectname-agent-framework",
+  "name": "ProjectName Agent Framework MCP",
+  "description": "MCP manifest for ProjectName agents and tools.",
+  "version": "0.1.0",
+  "capabilities": {
+    "planner": true,
+    "memory": true,
+    "prompts": true,
+    "dynamic_plugins": true
+  },
+  "entrypoint": {
+    "assembly": "ProjectName.OrchestrationApi",
+    "namespace": "ProjectName.OrchestrationApi",
+    "bootstrap_class": "Program",
+    "method": "Main"
+  },
+  "tools": [
+    {
+      "id": "agent.run_code_assistant",
+      "type": "function",
+      "path": "src/ProjectName.OrchestrationApi/Tools/McpAgentTool.cs",
+      "description": "Proxy tool to run local code assistant via configured model endpoint."
+    }
+  ],
+  "metadata": {
+    "environment": "local",
+    "auto_register": true
+  }
+}

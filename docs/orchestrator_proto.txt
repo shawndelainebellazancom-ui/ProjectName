@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Contracts.Orchestrator";
+
+package orchestrator;
+
+// ============================================================================
+// ORCHESTRATOR SERVICE - Manages complete PMCR-O cycles
+// ============================================================================
+
+service OrchestratorService {
+  // Execute a full PMCR-O cycle
+  rpc ExecuteCycle (CycleRequest) returns (CycleResponse);
+  
+  // Get cycle status
+  rpc GetCycleStatus (CycleStatusRequest) returns (CycleStatusResponse);
+  
+  // Stream cycle progress
+  rpc StreamCycleProgress (CycleProgressRequest) returns (stream CycleProgressUpdate);
+  
+  // Cancel a running cycle
+  rpc CancelCycle (CancelCycleRequest) returns (CancelCycleResponse);
+}
+
+// ============================================================================
+// MESSAGES
+// ============================================================================
+
+message CycleRequest {
+  string intent_id = 1;
+  string start_stage = 2; // Plan, Make, Check, Reflect, Optimize (default: Plan)
+  map<string, string> context = 3;
+}
+
+message CycleResponse {
+  bool success = 1;
+  repeated StageResult stage_results = 2;
+  string message = 3;
+  int32 total_stages = 4;
+  int32 successful_stages = 5;
+  string error_message = 6;
+}
+
+message StageResult {
+  string stage = 1;
+  bool success = 2;
+  string output_json = 3;
+  string error = 4;
+  map<string, string> metadata = 5;
+}
+
+message CycleStatusRequest {
+  string intent_id = 1;
+}
+
+message CycleStatusResponse {
+  string status = 1; // NotStarted, InProgress, Completed, Failed
+  string current_stage = 2;
+  int32 progress_percentage = 3;
+  repeated string completed_stages = 4;
+}
+
+message CycleProgressRequest {
+  string intent_id = 1;
+}
+
+message CycleProgressUpdate {
+  string current_stage = 1;
+  string status = 2;
+  int32 progress_percentage = 3;
+  string message = 4;
+}
+
+message CancelCycleRequest {
+  string intent_id = 1;
+}
+
+message CancelCycleResponse {
+  bool success = 1;
+  string message = 2;
+}

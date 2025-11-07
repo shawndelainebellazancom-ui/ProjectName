@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace ProjectName.Domain.ValueObjects
 {
-    internal class MetaLevel
+    public enum MetaLevel
     {
+        Base,
+        Meta,
+        MetaMeta
     }
 }

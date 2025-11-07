@@ -1,8 +1,13 @@
-﻿using ProjectName.Domain.Entities;
+﻿// src/ProjectName.Application/Services/GenericService.cs
+using ProjectName.Domain.Entities;
 using ProjectName.Domain.Interfaces;
 
 namespace ProjectName.Application.Services;
 
+/// <summary>
+/// Pure generic CRUD service. 
+/// Works for ALL entities. No specialization needed.
+/// </summary>
 public class GenericService<TEntity> : IGenericService<TEntity>
     where TEntity : EntityBase
 {
@@ -28,6 +33,7 @@ public class GenericService<TEntity> : IGenericService<TEntity>
 
     public virtual async Task UpdateAsync(TEntity entity)
     {
+        entity.UpdatedAt = DateTime.UtcNow;
         _unitOfWork.Repository<TEntity>().Update(entity);
         await _unitOfWork.SaveChangesAsync();
     }
@@ -38,7 +44,7 @@ public class GenericService<TEntity> : IGenericService<TEntity>
         var entity = await repo.GetByIdAsync(id);
         if (entity != null)
         {
-            repo.Delete(entity);
+            entity.SoftDelete();
             await _unitOfWork.SaveChangesAsync();
         }
     }

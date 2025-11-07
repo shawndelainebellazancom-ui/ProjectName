@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "pmcro": {
+      "command": "node",
+      "args": ["./src/ProjectName.McpServer/dist/index.js"],
+      "env": {
+        "PMCRO_API_URL": "https://localhost:7253",
+        "NODE_ENV": "development",
+        "ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true",
+        "OLLAMA_URL": "http://127.0.0.1:11434",
+        "OLLAMA_MODEL": "qwen2.5-coder:14b"
+      },
+      "disabled": false
+    }
+  }
+}

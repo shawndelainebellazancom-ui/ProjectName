@@ -1,39 +1,22 @@
 syntax = "proto3";
-
 option csharp_namespace = "ProjectName.CheckerService";
 
-
-package projectname.v1.checker;
-
-import "common.proto";
-import "maker.proto";
-
-service Checker {
-  rpc Check(CheckRequest) returns (CheckResponse);
-}
+package checker;
 
 message CheckRequest {
-  projectname.v1.common.EntityRef entity = 1;
-  projectname.v1.common.CycleMeta meta = 2;
-  repeated projectname.v1.maker.Artifact artifacts = 3;
-  projectname.v1.common.Context context = 4;
-}
-
-message Issue {
-  string id = 1;
-  string description = 2;
-  string severity = 3; // low|medium|high|critical
-}
-
-message CheckResult {
-  bool passed = 1;
-  repeated Issue issues = 2;
-  float coverage = 3; // 0.0 - 1.0
+  string entity = 1;
+  string meta = 2;
+  string context = 3;
+  repeated string artifacts = 4;
 }
 
 message CheckResponse {
-  CheckResult result = 1;
-  repeated projectname.v1.common.Trace traces = 2;
-  projectname.v1.common.Outcome outcome = 3;
-  projectname.v1.common.Error error = 4;
+  string result = 1;    // validation result
+  string status = 2;
+  string reason = 3;
+  repeated string traces = 4;
+}
+
+service Checker {
+  rpc Check (CheckRequest) returns (CheckResponse);
 }

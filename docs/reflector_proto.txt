@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Contracts.Reflector";
+
+package reflector;
+
+// ============================================================================
+// REFLECTOR SERVICE - Analyzes failures and generates new intents
+// ============================================================================
+
+service ReflectorService {
+  // Execute reflection on failures
+  rpc ExecuteReflect (ReflectRequest) returns (ReflectResponse);
+  
+  // Get reflection status
+  rpc GetReflectStatus (ReflectStatusRequest) returns (ReflectStatusResponse);
+}
+
+// ============================================================================
+// MESSAGES
+// ============================================================================
+
+message ReflectRequest {
+  string intent_id = 1;
+  repeated CycleHistory cycle_history = 2;
+  string validation_results = 3;
+}
+
+message CycleHistory {
+  string stage = 1;
+  string status = 2;
+  string output_json = 3;
+  string error_json = 4;
+}
+
+message ReflectResponse {
+  bool success = 1;
+  string root_cause = 2;
+  string failure_type = 3;
+  repeated string reasoning_steps = 4;
+  repeated string lessons_learned = 5;
+  NewIntent new_intent = 6;
+  repeated string updated_constraints = 7;
+  string thought_id = 8;
+  string error_message = 9;
+}
+
+message NewIntent {
+  string goal = 1;
+  string scope = 2;
+  string level = 3;
+  string parent_intent_id = 4;
+}
+
+message ReflectStatusRequest {
+  string intent_id = 1;
+}
+
+message ReflectStatusResponse {
+  string status = 1; // InProgress, Completed, Failed
+  bool new_intent_created = 2;
+  string new_intent_id = 3;
+}

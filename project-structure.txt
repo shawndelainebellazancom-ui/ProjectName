@@ -3,6 +3,9 @@
 +-- .prompty
 +-- .template.config
 |   +-- template.json
++-- .vscode
+|   +-- launch.json
+|   +-- tasks.json
 +-- design-assets
 |   +-- telerik-theme
 |   |   +-- projectname
@@ -23,10 +26,36 @@
 +-- docs
 |   +-- API.md
 |   +-- ARCHITECTURE.md
+|   +-- checker_agent_implementation.cs
+|   +-- checker_proto.txt
+|   +-- directory_packages_props (1).txt
+|   +-- maker_agent_implementation.cs
+|   +-- maker_proto.txt
+|   +-- mcp_server_program (1).cs
+|   +-- mcp_server_readme.md
+|   +-- optimizer_agent_implementation.cs
+|   +-- orchestrator_agent_implementation.cs
+|   +-- orchestrator_program_cs.cs
+|   +-- orchestrator_proto.txt
+|   +-- orchestrator_service_impl.cs
+|   +-- planner_agent_sk_integration.cs
+|   +-- planner_proto (1).txt
+|   +-- planner_service_impl (1).cs
+|   +-- pmcro_bootstrap_complete (1).txt
+|   +-- pmcro_readme.md
+|   +-- pmcro_troubleshooting.md
+|   +-- README.md
+|   +-- reflector_agent_implementation.cs
+|   +-- reflector_proto.txt
 +-- scripts
-|   +-- bootstrap.sh
+|   +-- migrations.ps1
+|   +-- postgres.ps1
+|   +-- README_SET_DB_PORT.md
+|   +-- set-db-port.ps1
 +-- src
 |   +-- ProjectName.AppHost
+|   |   +-- postgres-init
+|   |   |   +-- 01-install-pgvector.sh
 |   |   +-- Properties
 |   |   |   +-- launchSettings.json
 |   |   +-- appsettings.Development.json
@@ -35,13 +64,52 @@
 |   |   +-- ProjectName.AppHost.csproj
 |   |   +-- ProjectName.AppHost.csproj.user
 |   +-- ProjectName.Application
+|   |   +-- Agents
+|   |   |   +-- AgentBase.cs
+|   |   |   +-- CheckerAgent.cs
+|   |   |   +-- IAgent.cs
+|   |   |   +-- MakerAgent.cs
+|   |   |   +-- OptimizerAgent.cs
+|   |   |   +-- OrchestratorAgent.cs
+|   |   |   +-- PlannerAgent.cs
+|   |   |   +-- ReflectorAgent.cs
+|   |   +-- AI
+|   |   |   +-- Tooling
+|   |   |   |   +-- CompilePromptTool.cs
+|   |   |   |   +-- FunctionRouter.cs
+|   |   |   |   +-- IAgentTool.cs
+|   |   |   |   +-- SaveThoughtTool.cs
+|   |   |   +-- AgentFactory.cs
+|   |   |   +-- AiRunner.cs
+|   |   |   +-- AppAIAgentAdapter.cs
+|   |   |   +-- IAiRunner.cs
+|   |   |   +-- OllamaAiRunner.cs
 |   |   +-- DTOs
+|   |   |   +-- Constraints
+|   |   |   |   +-- ConstraintCreateDto.cs
+|   |   |   |   +-- ConstraintDto.cs
+|   |   |   |   +-- ConstraintReadDto.cs
+|   |   |   |   +-- ConstraintUpdateDto.cs
 |   |   |   +-- Personas
+|   |   |   |   +-- PersonaCreateDto.cs
+|   |   |   |   +-- PersonaReadDto.cs
+|   |   |   |   +-- PersonaUpdateDto.cs
+|   |   +-- Intents
+|   |   |   +-- IntentCreateDto.cs
+|   |   |   +-- IntentReadDto.cs
+|   |   |   +-- IntentUpdateDto.cs
 |   |   +-- Mappings
 |   |   |   +-- Contracts.cs
 |   |   |   +-- Mapper.cs
+|   |   |   +-- PersonaProfile.cs
+|   |   +-- Prompts
+|   |   |   +-- PromptCreateDto.cs
+|   |   |   +-- PromptReadDto.cs
+|   |   |   +-- PromptUpdateDto.cs
+|   |   +-- Properties
 |   |   +-- Services
 |   |   |   +-- GenericService.cs
+|   |   |   +-- PromptCompiler.cs
 |   |   +-- AssemblyMarker.cs
 |   |   +-- ProjectName.Application.csproj
 |   +-- ProjectName.CheckerService
@@ -57,7 +125,6 @@
 |   |   +-- ProjectName.CheckerService.csproj.user
 |   +-- ProjectName.Contracts
 |   |   +-- checker.proto
-|   |   +-- common.proto
 |   |   +-- maker.proto
 |   |   +-- orchestrator.proto
 |   |   +-- planner.proto
@@ -107,14 +174,20 @@
 |   |   |   |   +-- ConstraintConfiguration.cs
 |   |   |   |   +-- ContextConfiguration.cs
 |   |   |   |   +-- CycleConfiguration.cs
-|   |   |   |   +-- EntityBaseConfiguration.cs
 |   |   |   |   +-- FormatConfiguration.cs
 |   |   |   |   +-- IntentConfiguration.cs
 |   |   |   |   +-- PersonaConfiguration.cs
 |   |   |   |   +-- PluginConfiguration.cs
 |   |   |   |   +-- PromptConfiguration.cs
 |   |   |   |   +-- ThoughtConfiguration.cs
+|   |   |   +-- Migrations
+|   |   |   |   +-- 20251106065950_InitialCreate.cs
+|   |   |   |   +-- 20251106065950_InitialCreate.Designer.cs
+|   |   |   |   +-- 20251106070544_AddPersonaConstraintsJsonColumn.cs
+|   |   |   |   +-- 20251106070544_AddPersonaConstraintsJsonColumn.Designer.cs
+|   |   |   |   +-- AppDbContextModelSnapshot.cs
 |   |   |   +-- AppDbContext.cs
+|   |   |   +-- ValueComparers.cs
 |   |   +-- Repositories
 |   |   |   +-- GenericRepository.cs
 |   |   |   +-- UnitOfWork.cs
@@ -130,9 +203,18 @@
 |   |   +-- Program.cs
 |   |   +-- ProjectName.MakerService.csproj
 |   |   +-- ProjectName.MakerService.csproj.user
+|   +-- ProjectName.McpServer
+|   |   +-- Controllers
+|   |   |   +-- ToolsController.cs
+|   |   +-- Program.cs
+|   |   +-- ProjectName.McpServer.csproj
 |   +-- ProjectName.OrchestrationApi
 |   |   +-- Controllers
+|   |   |   +-- AgentFunctionsController.cs
 |   |   |   +-- BaseController.cs
+|   |   |   +-- IntentsController.cs
+|   |   |   +-- PlannerProxyController.cs
+|   |   |   +-- PromptsController.cs
 |   |   +-- Properties
 |   |   |   +-- launchSettings.json
 |   |   +-- appsettings.Development.json
@@ -145,6 +227,7 @@
 |   |   +-- Properties
 |   |   |   +-- launchSettings.json
 |   |   +-- Services
+|   |   |   +-- OrchestrationLoopService.cs
 |   |   |   +-- OrchestratorServiceImpl.cs
 |   |   +-- appsettings.Development.json
 |   |   +-- appsettings.json
@@ -179,43 +262,10 @@
 |   +-- ProjectName.ServiceDefaults
 |   |   +-- Extensions.cs
 |   |   +-- ProjectName.ServiceDefaults.csproj
-|   +-- ProjectName.WebApp
-|   |   +-- Components
-|   |   |   +-- Layout
-|   |   |   |   +-- CultureChooser.razor
-|   |   |   |   +-- MainLayout.razor
-|   |   |   |   +-- MainLayout.razor.css
-|   |   |   +-- Pages
-|   |   |   |   +-- About.razor
-|   |   |   |   +-- Counter.razor
-|   |   |   |   +-- Error.razor
-|   |   |   |   +-- Home.razor
-|   |   |   |   +-- HomeSvg.razor
-|   |   |   |   +-- Weather.razor
-|   |   |   +-- _Imports.razor
-|   |   |   +-- App.razor
-|   |   |   +-- Routes.razor
-|   |   +-- Controllers
-|   |   |   +-- CultureController.cs
-|   |   +-- Properties
-|   |   |   +-- launchSettings.json
-|   |   +-- Resources
-|   |   |   +-- TelerikMessages.bg-BG.resx
-|   |   |   +-- TelerikMessages.de-DE.resx
-|   |   |   +-- TelerikMessages.Designer.cs
-|   |   |   +-- TelerikMessages.es-ES.resx
-|   |   |   +-- TelerikMessages.resx
-|   |   +-- Services
-|   |   |   +-- ResxLocalizer.cs
-|   |   +-- wwwroot
-|   |   |   +-- app.css
-|   |   |   +-- devcraft-ninja-small.svg
-|   |   |   +-- favicon.png
-|   |   +-- appsettings.Development.json
-|   |   +-- appsettings.json
+|   +-- ProjectName.Tools.Seed
 |   |   +-- Program.cs
-|   |   +-- ProjectName.WebApp.csproj
-|   |   +-- ProjectName.WebApp.csproj.user
+|   |   +-- ProjectName.Tools.Seed.csproj
+|   +-- ProjectName.WebApp
 +-- test
 +-- .dockerignore
 +-- .gitattributes
@@ -234,3 +284,4 @@
 +-- ProjectName.slnx
 +-- project-structure.txt
 +-- README.md
++-- settings.json

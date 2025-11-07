@@ -1,33 +1,28 @@
 syntax = "proto3";
-
 option csharp_namespace = "ProjectName.ReflectorService";
 
-
-package projectname.v1.reflector;
-
-import "common.proto";
-import "checker.proto";
-
-service Reflector {
-  rpc Reflect(ReflectRequest) returns (ReflectResponse);
-}
+package reflector;
 
 message ReflectRequest {
-  projectname.v1.common.EntityRef entity = 1;
-  projectname.v1.common.CycleMeta meta = 2;
-  projectname.v1.checker.CheckResult check = 3;
-  projectname.v1.common.Context context = 4;
+  string entity = 1;
+  string meta = 2;
+  string context = 3;
+  string check = 4;
 }
 
-message Insight {
-  string text = 1;
+message Outcome {
+  enum Status { Unknown = 0; Success = 1; Failed = 2; }
+  Status status = 1;
+  string reason = 2;
 }
 
 message ReflectResponse {
-  repeated Insight insights = 1;
-  string next_goal = 2;                         // refined intent
-  projectname.v1.common.PromptDefinition prompt = 3;  // updated .mdc if needed
-  repeated projectname.v1.common.Trace traces = 4;
-  projectname.v1.common.Outcome outcome = 5;
-  projectname.v1.common.Error error = 6;
+  string result = 1;
+  string next_goal = 2;
+  Outcome outcome = 3;
+  repeated string traces = 4;
+}
+
+service Reflector {
+  rpc Reflect (ReflectRequest) returns (ReflectResponse);
 }

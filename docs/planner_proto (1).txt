@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Contracts.Planner";
+
+package planner;
+
+// ============================================================================
+// PLANNER SERVICE - Generates architectural plans using Tree of Thought
+// ============================================================================
+
+service PlannerService {
+  // Execute planning for an intent
+  rpc ExecutePlan (PlanRequest) returns (PlanResponse);
+  
+  // Get plan status
+  rpc GetPlanStatus (PlanStatusRequest) returns (PlanStatusResponse);
+  
+  // Cancel an in-progress plan
+  rpc CancelPlan (CancelPlanRequest) returns (CancelPlanResponse);
+}
+
+// ============================================================================
+// MESSAGES
+// ============================================================================
+
+message PlanRequest {
+  string intent_id = 1;
+  string goal = 2;
+  string scope = 3;
+  string level = 4; // Base, Meta, MetaMeta, MetaMetaMeta
+  map<string, string> context = 5;
+  repeated string constraints = 6;
+}
+
+message PlanResponse {
+  bool success = 1;
+  string plan_json = 2;
+  string thought_id = 3;
+  string error_message = 4;
+  map<string, string> metadata = 5;
+}
+
+message PlanStatusRequest {
+  string intent_id = 1;
+}
+
+message PlanStatusResponse {
+  string status = 1; // InProgress, Completed, Failed
+  string plan_json = 2;
+  int32 progress_percentage = 3;
+}
+
+message CancelPlanRequest {
+  string intent_id = 1;
+}
+
+message CancelPlanResponse {
+  bool success = 1;
+  string message = 2;
+}

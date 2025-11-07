@@ -3,11 +3,13 @@
 
 	<ItemGroup>
 		<PackageReference Include="DotnetPrompt.Npgsql.PgVector" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" />
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="Pgvector.EntityFrameworkCore" />
 	</ItemGroup>
 
 

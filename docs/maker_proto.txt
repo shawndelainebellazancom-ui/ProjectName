@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Contracts.Maker";
+
+package maker;
+
+// ============================================================================
+// MAKER SERVICE - Executes plans and generates artifacts
+// ============================================================================
+
+service MakerService {
+  // Execute artifact generation
+  rpc ExecuteMake (MakeRequest) returns (MakeResponse);
+  
+  // Get generation status
+  rpc GetMakeStatus (MakeStatusRequest) returns (MakeStatusResponse);
+  
+  // Stream artifact generation progress
+  rpc StreamMakeProgress (MakeProgressRequest) returns (stream MakeProgressUpdate);
+}
+
+// ============================================================================
+// MESSAGES
+// ============================================================================
+
+message MakeRequest {
+  string intent_id = 1;
+  string plan_json = 2;
+  map<string, string> context = 3;
+  repeated string constraints = 4;
+}
+
+message MakeResponse {
+  bool success = 1;
+  repeated Artifact artifacts = 2;
+  string thought_id = 3;
+  string error_message = 4;
+  map<string, string> metadata = 5;
+}
+
+message Artifact {
+  string type = 1; // code, config, dockerfile, test
+  string path = 2;
+  string content = 3;
+  string language = 4;
+}
+
+message MakeStatusRequest {
+  string intent_id = 1;
+}
+
+message MakeStatusResponse {
+  string status = 1; // InProgress, Completed, Failed
+  int32 artifacts_generated = 2;
+  int32 progress_percentage = 3;
+}
+
+message MakeProgressRequest {
+  string intent_id = 1;
+}
+
+message MakeProgressUpdate {
+  string stage = 1;
+  int32 progress_percentage = 2;
+  string current_artifact = 3;
+  string message = 4;
+}

@@ -1,12 +1,17 @@
-﻿using ProjectName.Domain.Entities;
-using ProjectName.Domain.Interfaces;
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
+using ProjectName.Domain.Entities;
 
-public interface IUnitOfWork : IDisposable, IAsyncDisposable
+namespace ProjectName.Domain.Interfaces
 {
-    IGenericRepository<TEntity> Repository<TEntity>() where TEntity : EntityBase;
+    public interface IUnitOfWork : IDisposable, IAsyncDisposable
+    {
+        IGenericRepository<TEntity> Repository<TEntity>() where TEntity : EntityBase;
 
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
-    Task BeginTransactionAsync(CancellationToken cancellationToken = default);
-    Task CommitTransactionAsync(CancellationToken cancellationToken = default);
-    Task RollbackTransactionAsync(CancellationToken cancellationToken = default);
+        Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+        Task BeginTransactionAsync(CancellationToken cancellationToken = default);
+        Task CommitTransactionAsync(CancellationToken cancellationToken = default);
+        Task RollbackTransactionAsync(CancellationToken cancellationToken = default);
+    }
 }

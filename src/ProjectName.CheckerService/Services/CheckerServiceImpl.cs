@@ -1,28 +1,36 @@
 using Grpc.Core;
-using ProjectName.CheckerService;
-using ProjectName.Common;
+using Microsoft.Extensions.Logging;
+using ProjectName.Application.Agents;
 
 namespace ProjectName.CheckerService.Services;
-public class CheckerServiceImpl :  Checker.CheckerBase
+
+public class CheckerServiceImpl : Checker.CheckerBase
 {
-    public override Task<CheckResponse> Check(CheckRequest request, ServerCallContext context)
+    private readonly CheckerAgent _checker;
+    private readonly ILogger<CheckerServiceImpl> _logger;
+
+    public CheckerServiceImpl(CheckerAgent checker, ILogger<CheckerServiceImpl> logger)
     {
-        var result = new CheckResult
-        {
-            Passed = request.Artifacts.Count > 0,
-            Coverage = request.Artifacts.Count > 0 ? 0.85f : 0.0f
-        };
+        _checker = checker;
+        _logger = logger;
+    }
 
-        var outcome = new Outcome
+    public override async Task<CheckResponse> Check(CheckRequest request, ServerCallContext context)
+    {
+        try
         {
-            Status = result.Passed ? Outcome.Types.Status.Success : Outcome.Types.Status.Fail,
-            Reason = result.Passed ? "Validation passed" : "Validation failed"
-        };
-
-        return Task.FromResult(new CheckResponse
+            var resp = await _checker.ExecuteAsync(request, context.CancellationToken);
+            return new CheckResponse
+            {
+                Result = resp?.Result ?? string.Empty,
+                Status = resp?.Status ?? "Success",
+                Reason = resp?.Reason ?? "Checked"
+            };
+        }
+        catch (Exception ex)
         {
-            Result = result,
-            Outcome = outcome
-        });
+            _logger.LogError(ex, "Checker failed");
+            return new CheckResponse { Status = "Failed", Reason = ex.Message };
+        }
     }
 }
